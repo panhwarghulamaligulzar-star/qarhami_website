@@ -1,0 +1,62 @@
+<!-- ============================================================
+     COMPONENT: Navbar
+     File: components/navbar.html
+     Purpose: Standalone HTML snippet for the site-wide navigation.
+              Copy this into any page between the <body> opening
+              tag and the page header. Requires css/navbar.css and
+              js/navbar.js.
+     ============================================================ -->
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+
+    <!-- Brand / Logo -->
+    <a href="index.html" class="nav-brand" aria-label="TrackPro GPS Home">
+      <div class="nav-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <span class="nav-brand-text">Track<span>Pro</span></span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="nav-menu" role="list">
+      <li class="nav-item"><a href="index.html"    class="nav-link">Home</a></li>
+      <li class="nav-item"><a href="about.html"    class="nav-link">About</a></li>
+      <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+      <li class="nav-item"><a href="pricing.html"  class="nav-link">Pricing</a></li>
+      <li class="nav-item"><a href="portfolio.html" class="nav-link">Case Studies</a></li>
+      <li class="nav-item"><a href="blog.html"     class="nav-link">Blog</a></li>
+      <li class="nav-item"><a href="contact.html"  class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- CTA Button -->
+    <div class="nav-cta">
+      <a href="pricing.html" class="btn btn-primary btn-sm">Start Free Trial</a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <nav class="nav-mobile" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="index.html"    class="nav-mobile-link">Home</a>
+    <a href="about.html"    class="nav-mobile-link">About</a>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="pricing.html"  class="nav-mobile-link">Pricing</a>
+    <a href="portfolio.html" class="nav-mobile-link">Case Studies</a>
+    <a href="blog.html"     class="nav-mobile-link">Blog</a>
+    <a href="contact.html"  class="nav-mobile-link">Contact</a>
+    <div class="nav-mobile-divider"></div>
+    <div class="nav-mobile-cta">
+      <a href="pricing.html" class="btn btn-primary">Start Free Trial</a>
+    </div>
+  </nav>
+</nav>

@@ -1,0 +1,694 @@
+/* Scroll-driven tracking map */
+
+#track {
+  position: relative;
+  min-height: 420vh;
+  margin-top: -140px;
+  padding-top: 0 !important;
+  overflow: visible;
+  background:
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 55%, #ffffff 100%);
+}
+
+#track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  pointer-events: none;
+  z-index: 460;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.96) 24%, rgba(255, 255, 255, 0.72) 54%, rgba(255, 255, 255, 0.28) 80%, rgba(255, 255, 255, 0) 100%);
+}
+
+#track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 210px;
+  pointer-events: none;
+  z-index: 460;
+  background:
+    linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.96) 24%, rgba(255, 255, 255, 0.72) 54%, rgba(255, 255, 255, 0.28) 80%, rgba(255, 255, 255, 0) 100%);
+}
+
+#track-map-section {
+  display: block;
+  position: sticky !important;
+  top: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 680px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  z-index: 2;
+}
+
+.track-map__mobile-mockup {
+  position: absolute;
+  left: clamp(118px, 14vw, 228px);
+  top: 50%;
+  z-index: 520;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.track-map__phone-shell {
+  position: relative;
+  width: clamp(230px, 20vw, 292px);
+  padding: 10px;
+  border-radius: 36px;
+  background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.28);
+}
+
+.track-map__phone-shell::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 33px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.track-map__phone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 76px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b1220;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.track-map__phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 29px;
+  aspect-ratio: 364 / 744;
+  background: #f5f5fb;
+  z-index: 2;
+}
+
+.track-map__phone-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 260ms ease, transform 320ms ease;
+}
+
+.track-map__phone-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.track-map__phone-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(100%);
+  transform-origin: right center;
+  transition: opacity 260ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.track-map__phone-drawer.is-open {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.track-map__phone-drawer-panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 29px;
+  background: #ffffff;
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.16);
+}
+
+.track-map__phone-drawer-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.track-map__phone-notifications {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.track-map__phone-notifications.is-hidden {
+  opacity: 0;
+}
+
+.track-map__phone-toast {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-12px) scale(0.96);
+  animation: trackPhoneToastIn 280ms ease forwards;
+}
+
+.track-map__phone-toast:nth-child(2) {
+  opacity: 0.92;
+}
+
+.track-map__phone-toast:nth-child(3) {
+  opacity: 0.84;
+}
+
+.track-map__phone-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 16px;
+}
+
+.track-map__phone-toast-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.track-map__phone-toast-title {
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.track-map__phone-toast-meta {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+#trackMap {
+  width: 100% !important;
+  height: calc(100% + 140px) !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: -140px !important;
+  bottom: auto !important;
+  background: #dbe8fb;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 210px,
+    #000 calc(100% - 210px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 210px,
+    #000 calc(100% - 210px),
+    transparent 100%
+  );
+}
+
+#trackMap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  pointer-events: none;
+  z-index: 451;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.2) 14%,
+    rgba(255, 255, 255, 0) 26%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+#trackMap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.2) 14%, transparent 26%, transparent 74%, rgba(255, 255, 255, 0.2) 86%, rgba(255, 255, 255, 0.56) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.72), transparent 18%, transparent 82%, rgba(255, 255, 255, 0.72));
+  z-index: 450;
+}
+
+#trackMap .leaflet-pane,
+#trackMap .leaflet-top,
+#trackMap .leaflet-bottom {
+  z-index: 300;
+}
+
+#trackMap .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin: 0 16px 16px 0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.track-map__pin-icon {
+  background: transparent;
+  border: 0;
+}
+
+.track-map__pin-glyph {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22));
+}
+
+.track-map__pin-glyph svg {
+  width: 46px;
+  height: 62px;
+}
+
+.track-map__pin-pulse {
+  display: none;
+}
+
+.track-map__pin-icon--start .track-map__pin-glyph svg {
+  fill: #18c37e;
+}
+
+.track-map__pin-icon--end .track-map__pin-glyph svg {
+  fill: #ef4444;
+}
+
+.track-map__car-icon,
+.track-map__car-icon.leaflet-div-icon {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.track-map__car-shell {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-map__car-visual {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  will-change: transform, filter, opacity;
+  transition: transform 140ms linear, filter 180ms ease, scale 180ms ease, opacity 180ms ease;
+  filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.22));
+  mix-blend-mode: multiply;
+}
+
+.track-map__car-icon.is-overspeed .track-map__car-visual {
+  filter: drop-shadow(0 18px 26px rgba(41, 121, 255, 0.34));
+  scale: 1.06;
+}
+
+.track-map__car-icon.is-braking .track-map__car-visual {
+  scale: 0.94;
+}
+
+.track-map__car-icon.is-turn-left .track-map__car-visual,
+.track-map__car-icon.is-turn-right .track-map__car-visual {
+  scale: 0.98;
+}
+
+.track-map__car-icon.is-accelerating .track-map__car-visual {
+  scale: 1.08;
+}
+
+.track-map__route-event,
+.track-map__route-event.leaflet-div-icon {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.track-map__route-event-shell {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 10px 18px rgba(41, 121, 255, 0.28));
+}
+
+.track-map__route-event.is-visible .track-map__route-event-shell {
+  opacity: 1;
+  transform: scale(1);
+  animation: trackRouteEventPop 480ms cubic-bezier(0.2, 0.9, 0.2, 1.15);
+}
+
+.track-map__route-event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.track-map__floating-card {
+  position: absolute;
+  z-index: 500;
+  min-width: 186px;
+  max-width: 240px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(223, 232, 246, 0.95);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.92);
+  transform-origin: 50% 100%;
+  transition: opacity 220ms ease, transform 260ms ease;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.track-map__floating-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-right: 1px solid rgba(223, 232, 246, 0.95);
+  border-bottom: 1px solid rgba(223, 232, 246, 0.95);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.track-map__floating-card.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.track-map__card-label {
+  margin-bottom: 6px;
+  color: #2979ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.track-map__card-title {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.track-map__card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.track-map__event-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.track-map__event-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: #eff6ff;
+  font-size: 18px;
+}
+
+.track-map__event-icon-image {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.track-map__event-time {
+  margin-left: auto;
+}
+
+@keyframes trackMapPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes trackPhoneToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes trackRouteEventPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  #track {
+    min-height: 360vh;
+    margin-top: -108px;
+  }
+
+  #track-map-section {
+    min-height: 560px !important;
+  }
+
+  .track-map__floating-card {
+    min-width: 168px;
+    max-width: 210px;
+    padding: 12px 14px;
+  }
+
+  .track-map__mobile-mockup {
+    left: 64px;
+  }
+
+  .track-map__phone-shell {
+    width: 208px;
+    padding: 9px;
+    border-radius: 32px;
+  }
+
+  .track-map__phone-drawer {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 640px) {
+  #track {
+    min-height: 320vh;
+    margin-top: -84px;
+  }
+
+  #track-map-section {
+    min-height: 100svh !important;
+  }
+
+  .track-map__car-shell {
+    width: 62px;
+    height: 62px;
+  }
+
+  .track-map__car-visual {
+    width: 62px;
+    height: 62px;
+  }
+
+  .track-map__floating-card {
+    min-width: 132px;
+    max-width: 164px;
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .track-map__mobile-mockup {
+    display: block;
+    left: 50%;
+    top: auto;
+    bottom: 92px;
+    transform: translateX(-50%);
+    z-index: 520;
+  }
+
+  .track-map__phone-shell {
+    width: min(52vw, 196px);
+    padding: 8px;
+    border-radius: 28px;
+  }
+
+  .track-map__phone-shell::before {
+    inset: 2px;
+    border-radius: 26px;
+  }
+
+  .track-map__phone-screen,
+  .track-map__phone-drawer-panel {
+    border-radius: 22px;
+  }
+
+  .track-map__phone-notch {
+    top: 10px;
+    width: 62px;
+    height: 7px;
+  }
+
+  .track-map__phone-notifications {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .track-map__phone-toast {
+    grid-template-columns: 24px 1fr;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .track-map__phone-toast-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .track-map__phone-toast-icon img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .track-map__phone-toast-title {
+    font-size: 10px;
+  }
+
+  .track-map__phone-toast-meta {
+    font-size: 9px;
+  }
+
+  .track-map__card-label {
+    font-size: 9px;
+    margin-bottom: 4px;
+  }
+
+  .track-map__card-title {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .track-map__card-meta {
+    margin-top: 5px;
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .track-map__event-head {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .track-map__event-emoji {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+
+  .track-map__event-icon-image {
+    width: 34px;
+    height: 34px;
+  }
+
+  #trackMap .leaflet-control-attribution {
+    margin: 0 10px 70px 0;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,107 @@
+<!-- ============================================================
+     COMPONENT: Testimonial Card
+     File: components/testimonial-card.html
+     Purpose: Single testimonial card used inside the
+              `.testimonials-swiper` Swiper instance on index.html.
+              Each card is a `.swiper-slide`. Wrap multiple slides
+              in <div class="swiper-wrapper">.
+
+     Full Swiper initialization is handled by js/slider.js.
+     Requires: Swiper 11 CDN CSS + JS.
+     ============================================================ -->
+
+<!-- Swiper container (place this on the page, not just the slide) -->
+<div class="testimonials-swiper swiper" aria-label="Customer testimonials">
+  <div class="swiper-wrapper">
+
+    <!-- Testimonial Slide 1 -->
+    <div class="swiper-slide">
+      <div class="testimonial-card">
+        <div class="testimonial-rating" aria-label="5 out of 5 stars">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="testimonial-quote">
+          "TrackPro cut our fuel bill by 28% in the first 60 days. The route optimizer
+          alone paid for the entire yearly subscription in under a month. I wish we'd
+          switched three years earlier."
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">MJ</div>
+          <div class="testimonial-info">
+            <strong class="testimonial-name">Marcus Johnson</strong>
+            <span class="testimonial-role">Operations Director, Swift Logistics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial Slide 2 -->
+    <div class="swiper-slide">
+      <div class="testimonial-card">
+        <div class="testimonial-rating" aria-label="5 out of 5 stars">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="testimonial-quote">
+          "Our insurance premium dropped 15% after implementing driver safety scoring.
+          Accidents are down 40% and driver morale is actually higher — they love the
+          monthly safety leaderboard."
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">LP</div>
+          <div class="testimonial-info">
+            <strong class="testimonial-name">Laura Peterson</strong>
+            <span class="testimonial-role">Fleet Manager, MedRoute Health</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial Slide 3 -->
+    <div class="swiper-slide">
+      <div class="testimonial-card">
+        <div class="testimonial-rating" aria-label="5 out of 5 stars">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="testimonial-quote">
+          "We track 120 pieces of heavy equipment across 14 sites. The geofencing alerts
+          have prevented two theft incidents and saved us $60,000 in equipment recovery
+          costs this year alone."
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">DR</div>
+          <div class="testimonial-info">
+            <strong class="testimonial-name">David Rodriguez</strong>
+            <span class="testimonial-role">VP of Operations, BuildTrack LLC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial Slide 4 -->
+    <div class="swiper-slide">
+      <div class="testimonial-card">
+        <div class="testimonial-rating" aria-label="5 out of 5 stars">
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <blockquote class="testimonial-quote">
+          "The onboarding was smooth and support has been outstanding. TrackPro's
+          team helped us migrate from our old system in one weekend — zero downtime
+          and zero data loss."
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">AW</div>
+          <div class="testimonial-info">
+            <strong class="testimonial-name">Amanda Wu</strong>
+            <span class="testimonial-role">IT Manager, FastDeliver Inc.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.swiper-wrapper -->
+
+  <!-- Swiper navigation / pagination (optional — js/slider.js will init) -->
+  <div class="swiper-pagination" aria-hidden="true"></div>
+  <button class="swiper-button-prev" aria-label="Previous testimonial"></button>
+  <button class="swiper-button-next" aria-label="Next testimonial"></button>
+</div>

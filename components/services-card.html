@@ -1,0 +1,66 @@
+<!-- ============================================================
+     COMPONENT: Service Card
+     File: components/services-card.html
+     Purpose: Single service card used in the features grid on
+              index.html and services.html. Duplicate and change
+              the class, icon, title, description, and feature
+              list for each service.
+
+     Available icon color modifier classes:
+       .icon-blue  | .icon-green | .icon-orange
+       .icon-purple | .icon-cyan | .icon-pink
+     ============================================================ -->
+
+<!-- Service Card — Fleet Tracking (example) -->
+<div class="service-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+  <div class="service-icon icon-blue" aria-hidden="true">
+    <!-- Replace with any inline SVG or emoji icon -->
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+    </svg>
+  </div>
+
+  <h3 class="service-title">Real-Time Fleet Tracking</h3>
+
+  <p class="service-desc">
+    Monitor every vehicle in your fleet live with sub-3-second GPS updates, 
+    customizable dashboards, and instant driver communication tools.
+  </p>
+
+  <ul class="service-features" aria-label="Features">
+    <li>Live vehicle positions (≤3s refresh)</li>
+    <li>Trip history &amp; replay</li>
+    <li>Engine diagnostics (OBD-II)</li>
+    <li>Driver identification (RFID / PIN)</li>
+  </ul>
+
+  <a href="services.html#fleet" class="service-link">
+    Explore Fleet Tracking
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+
+<!-- ============================================================
+     HOW TO CLONE — additional service card examples:
+
+     Route Optimization card uses:
+       icon class: icon-green
+       link: services.html#route
+
+     Driver Safety card uses:
+       icon class: icon-orange
+       link: services.html#driver
+
+     Geofencing card uses:
+       icon class: icon-purple
+       link: services.html#geofence
+
+     Asset Tracking card uses:
+       icon class: icon-cyan
+       link: services.html#asset
+
+     Reports card uses:
+       icon class: icon-pink
+       link: services.html#reports
+     ============================================================ -->

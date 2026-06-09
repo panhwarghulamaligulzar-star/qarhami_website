@@ -1,0 +1,49 @@
+{
+  "plans": [
+      {
+          "name": "Premium",
+          "price": "$10",
+          "Control":"Control",
+          "features": [
+            " Door lock/unlock",
+            " Engine Disable Kill Switch",
+            " Honk Horn",
+            " Shared Access",
+             " Unlimited Geofences",
+             " Door lock/unlock",
+             " Engine Disable Kill Switch",
+             " Honk Horn",
+             " Shared Access",
+              " Unlimited Geofences"
+          ],
+          "bgColor": "#FFD700",
+          "stripePriceId": "price_1QnCA0GPxCxPGMVTK5kRQyof"
+        },
+        {
+          "name": "Premium Plus",
+          "price": "$13",
+          "features": [
+            " Door lock/unlock",
+            " Engine Disable Kill Switch",
+            " Honk Horn",
+            " Shared Access",
+             " Unlimited Geofences"
+          ],
+          "bgColor": "#C0C0C0",
+          "stripePriceId": "price_1QnCA0GPxCxPGMVTEZeEY1NO"
+        },
+        {
+          "name": "Ultimate",
+          "price": "$15",
+          "features": [
+            " Door lock/unlock",
+            " Engine Disable Kill Switch",
+            " Honk Horn",
+            " Shared Access",
+             " Unlimited Geofences"
+          ],
+          "bgColor": "#CD7F32",
+          "stripePriceId": "price_1QnCA0GPxCxPGMVTmIRDdt5j"
+        }
+  ]
+}

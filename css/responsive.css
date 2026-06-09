@@ -1,0 +1,246 @@
+/* ============================================================
+   RESPONSIVE STYLES - TrackPro GPS Solutions
+
+   File: css/responsive.css
+   Purpose: Mobile-first breakpoint overrides, tablet layouts,
+            and large-screen enhancements. Must be loaded LAST
+            to correctly override all other component styles.
+
+   Breakpoints:
+     xs  — max  480px  (small phones)
+     sm  — max  640px  (phones)
+     md  — max  768px  (large phones / small tablets)
+     lg  — max 1024px  (tablets / small laptops)
+     xl  — min 1280px  (desktops)
+     2xl — min 1536px  (large screens)
+
+   LOAD ORDER: LAST — overrides all other CSS files
+   ============================================================ */
+
+/* ======================================================
+   TABLET — max-width: 1024px
+   ====================================================== */
+@media (max-width: 1024px) {
+
+  /* Layout */
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+
+  /* Stats bar */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-10); }
+
+  /* Section spacing */
+  .section { padding: 4rem 0; }
+  .section-header { margin-bottom: var(--sp-12); }
+
+  /* Page header */
+  .page-header { padding: calc(var(--navbar-height) + 3.5rem) 0 3.5rem; }
+  .page-header h1 { font-size: var(--fs-5xl); }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-10); }
+  .footer-brand { grid-column: 1 / -1; }
+
+  /* CTA */
+  .cta-title { font-size: var(--fs-4xl); }
+
+  /* Pricing */
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .pricing-card.popular { transform: none; }
+  .pricing-card.popular:hover { transform: translateY(-4px); }
+}
+
+/* ======================================================
+   LARGE PHONES / SMALL TABLETS — max-width: 768px
+   ====================================================== */
+@media (max-width: 768px) {
+
+  /* Typography scale-down */
+  :root {
+    --fs-6xl: 3rem;
+    --fs-5xl: 2.5rem;
+    --fs-4xl: 2rem;
+    --fs-3xl: 1.625rem;
+    --section-py: 3.5rem;
+  }
+
+  /* Grids → single column */
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-auto { grid-template-columns: 1fr; }
+
+  /* Section */
+  .section-desc { font-size: var(--fs-base); }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-number { font-size: var(--fs-5xl); }
+
+  /* Why us grid → single col */
+  .why-us-grid { grid-template-columns: 1fr; }
+
+  /* Enterprise strip */
+  .enterprise-strip {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--sp-8);
+  }
+  .enterprise-strip h3 { font-size: var(--fs-xl); }
+
+  /* Page header */
+  .page-header h1 { font-size: var(--fs-4xl); }
+  .page-header p  { font-size: var(--fs-base); }
+
+  /* Services hero grid */
+  .services-hero-grid { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: 1; }
+
+  /* CTA */
+  .cta-title { font-size: var(--fs-3xl); }
+  .cta-buttons { flex-direction: column; align-items: center; }
+
+  /* Forms */
+  .newsletter-form { flex-direction: column; }
+
+  /* Scroll to top */
+  #scrollTop { bottom: 1.25rem; right: 1.25rem; width: 42px; height: 42px; }
+}
+
+/* ======================================================
+   PHONES — max-width: 640px
+   ====================================================== */
+@media (max-width: 640px) {
+
+  /* Container padding */
+  :root { --container-pad: 1rem; }
+
+  /* Stats → 2 col */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6); }
+
+  /* Cards */
+  .card, .service-card, .pricing-card { padding: var(--sp-6); }
+  .card-glass { padding: var(--sp-6); }
+
+  /* Service icon */
+  .service-icon { width: 56px; height: 56px; }
+
+  /* Pricing */
+  .pricing-price-wrap { flex-wrap: wrap; }
+
+  /* Blog */
+  .blog-card { border-radius: var(--radius-xl); }
+  .blog-thumb { height: 180px; }
+
+  /* Portfolio */
+  .portfolio-card-img { height: 200px; }
+
+  /* Contact */
+  .contact-form-grid { grid-template-columns: 1fr; }
+
+  /* Footer bottom */
+  .footer-bottom-inner { flex-direction: column; gap: var(--sp-4); text-align: center; }
+  .footer-legal { gap: var(--sp-4); flex-wrap: wrap; justify-content: center; }
+
+  /* Clients */
+  .clients-logos { gap: var(--sp-8); }
+
+  /* Breadcrumb */
+  .breadcrumb { flex-wrap: wrap; justify-content: center; }
+
+  /* Buttons full width in some contexts */
+  .hero-actions .btn { min-width: 200px; }
+}
+
+/* ======================================================
+   SMALL PHONES — max-width: 480px
+   ====================================================== */
+@media (max-width: 480px) {
+
+  :root {
+    --fs-5xl: 2.25rem;
+    --fs-4xl: 1.875rem;
+    --section-py: 3rem;
+  }
+
+  /* Hero buttons stack */
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  /* Mockup stats compact */
+  .mockup-stats { grid-template-columns: repeat(3, 1fr); }
+  .mockup-stat .num { font-size: var(--fs-xl); }
+
+  /* Stats → 2 col tight */
+  .stats-grid { gap: var(--sp-4); }
+  .stat-number { font-size: var(--fs-4xl); }
+  .stat-label  { font-size: var(--fs-xs); }
+
+  /* Testimonials */
+  .testimonial-card { padding: var(--sp-6); }
+
+  /* Blog */
+  .blog-meta { flex-direction: column; gap: var(--sp-2); }
+
+  /* Forms */
+  .contact-form-actions { flex-direction: column; }
+  .contact-form-actions .btn { width: 100%; justify-content: center; }
+
+  /* Tags */
+  .tag-list { gap: var(--sp-2); }
+
+  /* Newsletter */
+  .newsletter-text h3 { font-size: var(--fs-xl); }
+}
+
+/* ======================================================
+   LARGE SCREENS — min-width: 1280px
+   ====================================================== */
+@media (min-width: 1280px) {
+
+  /* Slightly larger nav */
+  .nav-menu { gap: var(--sp-2); }
+  .nav-link { font-size: var(--fs-sm); }
+
+  /* Wider grid gaps */
+  .grid-3 { gap: var(--sp-10); }
+  .grid-4 { gap: var(--sp-8); }
+
+  /* Hero larger title */
+  .hero-title { font-size: var(--fs-7xl); }
+}
+
+/* ======================================================
+   EXTRA LARGE — min-width: 1536px
+   ====================================================== */
+@media (min-width: 1536px) {
+  :root {
+    --container-max: 1440px;
+    --container-pad: 3rem;
+  }
+}
+
+/* ======================================================
+   PRINT STYLES
+   ====================================================== */
+@media print {
+  #navbar, .site-footer, #scrollTop, #preloader,
+  .hero-actions, .cta-section, .newsletter-form,
+  .hero-float-badge, #particles-canvas { display: none !important; }
+
+  body { font-size: 12pt; color: #000; background: #fff; }
+  .section { page-break-inside: avoid; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 10pt; color: #555; }
+  .page-header { padding: 2cm 0 1cm; background: none; }
+  .page-header h1, .page-header p { color: #000; }
+}
+
+/* ======================================================
+   HIGH CONTRAST ACCESSIBILITY
+   ====================================================== */
+@media (forced-colors: active) {
+  .btn-primary { border: 2px solid ButtonText; }
+  .service-icon { border: 1px solid ButtonText; }
+  .pricing-card.popular { border: 3px solid Highlight; }
+}

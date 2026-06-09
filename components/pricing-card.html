@@ -1,0 +1,110 @@
+<!-- ============================================================
+     COMPONENT: Pricing Card
+     File: components/pricing-card.html
+     Purpose: Single pricing plan card used on pricing.html.
+              Three variants: Starter, Professional (popular),
+              Enterprise. The `.popular` modifier adds the
+              "Most Popular" badge and highlighted border.
+
+     Usage: Wrap three of these in <div class="pricing-grid">.
+     Data switching: js on pricing.html toggles data-monthly /
+     data-annual attributes and updates .price-amount spans.
+     ============================================================ -->
+
+<!-- Starter Plan Card -->
+<div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+  <div class="pricing-header">
+    <span class="pricing-plan-name">Starter</span>
+    <div class="pricing-amount">
+      <span class="price-currency">$</span>
+      <span class="price-amount" data-monthly="29" data-annual="23">29</span>
+      <span class="price-period">/mo</span>
+    </div>
+    <p class="pricing-tagline">Perfect for small fleets just getting started</p>
+  </div>
+
+  <ul class="pricing-features" aria-label="Starter plan features">
+    <li class="feature-item feature-check">Up to 5 vehicles</li>
+    <li class="feature-item feature-check">Real-time GPS tracking</li>
+    <li class="feature-item feature-check">Trip history (90 days)</li>
+    <li class="feature-item feature-check">Basic geofencing (3 zones)</li>
+    <li class="feature-item feature-check">Email alerts</li>
+    <li class="feature-item feature-check">Mobile app (iOS &amp; Android)</li>
+    <li class="feature-item feature-cross">Driver behavior scoring</li>
+    <li class="feature-item feature-cross">Route optimization</li>
+    <li class="feature-item feature-cross">API access</li>
+    <li class="feature-item feature-cross">Dedicated account manager</li>
+  </ul>
+
+  <div class="pricing-cta">
+    <a href="contact.html" class="btn btn-outline btn-full">Start Free Trial</a>
+    <p class="pricing-note">No credit card required · 14-day free trial</p>
+  </div>
+</div>
+
+
+<!-- Professional Plan Card (most popular) -->
+<div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+
+  <div class="popular-badge" aria-label="Most popular plan">⭐ Most Popular</div>
+
+  <div class="pricing-header">
+    <span class="pricing-plan-name">Professional</span>
+    <div class="pricing-amount">
+      <span class="price-currency">$</span>
+      <span class="price-amount" data-monthly="79" data-annual="63">79</span>
+      <span class="price-period">/mo</span>
+    </div>
+    <p class="pricing-tagline">For growing fleets that need full-featured analytics</p>
+  </div>
+
+  <ul class="pricing-features" aria-label="Professional plan features">
+    <li class="feature-item feature-check">Up to 25 vehicles</li>
+    <li class="feature-item feature-check">Real-time GPS tracking</li>
+    <li class="feature-item feature-check">Trip history (1 year)</li>
+    <li class="feature-item feature-check">Unlimited geofencing</li>
+    <li class="feature-item feature-check">SMS + Email alerts</li>
+    <li class="feature-item feature-check">Mobile app (iOS &amp; Android)</li>
+    <li class="feature-item feature-check">Driver behavior scoring</li>
+    <li class="feature-item feature-check">AI route optimization</li>
+    <li class="feature-item feature-check">API access</li>
+    <li class="feature-item feature-cross">Dedicated account manager</li>
+  </ul>
+
+  <div class="pricing-cta">
+    <a href="contact.html" class="btn btn-primary btn-full">Start Free Trial</a>
+    <p class="pricing-note">No credit card required · 14-day free trial</p>
+  </div>
+</div>
+
+
+<!-- Enterprise Plan Card -->
+<div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+  <div class="pricing-header">
+    <span class="pricing-plan-name">Enterprise</span>
+    <div class="pricing-amount">
+      <span class="price-currency">$</span>
+      <span class="price-amount" data-monthly="199" data-annual="159">199</span>
+      <span class="price-period">/mo</span>
+    </div>
+    <p class="pricing-tagline">Unlimited scale with white-glove support</p>
+  </div>
+
+  <ul class="pricing-features" aria-label="Enterprise plan features">
+    <li class="feature-item feature-check">Unlimited vehicles</li>
+    <li class="feature-item feature-check">Real-time GPS tracking</li>
+    <li class="feature-item feature-check">Unlimited trip history</li>
+    <li class="feature-item feature-check">Unlimited geofencing</li>
+    <li class="feature-item feature-check">Multi-channel alerts</li>
+    <li class="feature-item feature-check">Mobile app (iOS &amp; Android)</li>
+    <li class="feature-item feature-check">Driver behavior scoring</li>
+    <li class="feature-item feature-check">AI route optimization</li>
+    <li class="feature-item feature-check">Full API access + webhooks</li>
+    <li class="feature-item feature-check">Dedicated account manager</li>
+  </ul>
+
+  <div class="pricing-cta">
+    <a href="contact.html" class="btn btn-outline btn-full">Contact Sales</a>
+    <p class="pricing-note">Custom contract · SLA guarantee</p>
+  </div>
+</div>

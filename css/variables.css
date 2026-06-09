@@ -1,0 +1,278 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS) - TrackPro GPS Solutions
+   
+   File: css/variables.css
+   Purpose: Centralized design tokens for the entire website.
+            All colors, fonts, spacing, shadows, and transitions
+            are defined here as CSS custom properties (variables).
+   
+   LOAD ORDER: Must be loaded FIRST before all other CSS files.
+   ============================================================ */
+
+:root {
+
+  /* ===== PRIMARY COLOR PALETTE ===== */
+  --color-primary:        #0066FF;
+  --color-primary-dark:   #0047CC;
+  --color-primary-light:  #4D94FF;
+  --color-primary-rgb:    0, 102, 255;
+
+  --color-secondary:      #00C896;
+  --color-secondary-dark: #00A37A;
+  --color-secondary-rgb:  0, 200, 150;
+
+  --color-accent:         #FF6B35;
+  --color-accent-dark:    #E5561D;
+
+  /* ===== BACKGROUND COLORS ===== */
+  --color-bg-white:   #FFFFFF;
+  --color-bg-light:   #F5F8FF;
+  --color-bg-gray:    #F0F2F8;
+  --color-bg-dark:    #0A0E1A;
+  --color-bg-dark-2:  #0F1629;
+  --color-bg-dark-3:  #161D35;
+  --color-bg-card:    rgba(255, 255, 255, 0.05);
+
+  /* ===== TEXT COLORS ===== */
+  --color-text-primary:      #1A1F36;
+  --color-text-secondary:    #4B5563;
+  --color-text-muted:        #9CA3AF;
+  --color-text-white:        #FFFFFF;
+  --color-text-white-muted:  rgba(255, 255, 255, 0.70);
+  --color-text-white-faint:  rgba(255, 255, 255, 0.45);
+
+  /* ===== BORDER COLORS ===== */
+  --color-border:       #E5E7EB;
+  --color-border-dark:  rgba(255, 255, 255, 0.10);
+  --color-border-focus: rgba(0, 102, 255, 0.40);
+
+  /* ===== STATUS COLORS ===== */
+  --color-success:  #10B981;
+  --color-warning:  #F59E0B;
+  --color-error:    #EF4444;
+  --color-info:     #3B82F6;
+
+  /* ===== GRADIENTS ===== */
+  --gradient-primary:  linear-gradient(135deg, #0066FF 0%, #00C896 100%);
+  --gradient-primary-r:linear-gradient(135deg, #00C896 0%, #0066FF 100%);
+  --gradient-hero:     linear-gradient(135deg, #0A0E1A 0%, #0F1629 50%, #161D35 100%);
+  --gradient-blue:     linear-gradient(135deg, #0066FF 0%, #4D94FF 100%);
+  --gradient-card:     linear-gradient(135deg, rgba(0,102,255,0.08) 0%, rgba(0,200,150,0.08) 100%);
+  --gradient-dark-glass: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-primary:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading:  'Poppins', var(--font-primary);
+  --font-mono:     'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Font Sizes (mobile-first base) */
+  --fs-xs:    0.75rem;    /* 12px */
+  --fs-sm:    0.875rem;   /* 14px */
+  --fs-base:  1rem;       /* 16px */
+  --fs-lg:    1.125rem;   /* 18px */
+  --fs-xl:    1.25rem;    /* 20px */
+  --fs-2xl:   1.5rem;     /* 24px */
+  --fs-3xl:   1.875rem;   /* 30px */
+  --fs-4xl:   2.25rem;    /* 36px */
+  --fs-5xl:   3rem;       /* 48px */
+  --fs-6xl:   3.75rem;    /* 60px */
+  --fs-7xl:   4.5rem;     /* 72px */
+
+  /* Font Weights */
+  --fw-normal:    400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+  --fw-black:     900;
+
+  /* Line Heights */
+  --lh-tight:   1.20;
+  --lh-snug:    1.35;
+  --lh-normal:  1.50;
+  --lh-relaxed: 1.75;
+  --lh-loose:   2.00;
+
+  /* Letter Spacing */
+  --ls-tight:  -0.025em;
+  --ls-normal:  0em;
+  --ls-wide:    0.025em;
+  --ls-wider:   0.05em;
+  --ls-widest:  0.10em;
+
+  /* ===== SPACING SCALE ===== */
+  --sp-1:   0.25rem;   /*  4px */
+  --sp-2:   0.5rem;    /*  8px */
+  --sp-3:   0.75rem;   /* 12px */
+  --sp-4:   1rem;      /* 16px */
+  --sp-5:   1.25rem;   /* 20px */
+  --sp-6:   1.5rem;    /* 24px */
+  --sp-8:   2rem;      /* 32px */
+  --sp-10:  2.5rem;    /* 40px */
+  --sp-12:  3rem;      /* 48px */
+  --sp-16:  4rem;      /* 64px */
+  --sp-20:  5rem;      /* 80px */
+  --sp-24:  6rem;      /* 96px */
+  --sp-32:  8rem;      /* 128px */
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-sm:   0.25rem;   /*  4px */
+  --radius-md:   0.5rem;    /*  8px */
+  --radius-lg:   0.75rem;   /* 12px */
+  --radius-xl:   1rem;      /* 16px */
+  --radius-2xl:  1.5rem;    /* 24px */
+  --radius-3xl:  2rem;      /* 32px */
+  --radius-full: 9999px;
+
+  /* ===== SHADOWS ===== */
+  --shadow-xs:    0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm:    0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:    0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-lg:    0 10px 15px rgba(0, 0, 0, 0.10), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl:    0 20px 25px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --shadow-2xl:   0 25px 50px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-glow:        0 0 25px rgba(0, 102, 255, 0.35);
+  --shadow-glow-green:  0 0 25px rgba(0, 200, 150, 0.35);
+  --shadow-glow-strong: 0 0 50px rgba(0, 102, 255, 0.50);
+
+  /* ===== TRANSITIONS ===== */
+  --ease-fast:    150ms ease;
+  --ease-base:    250ms ease;
+  --ease-slow:    400ms ease;
+  --ease-slower:  600ms ease;
+  --ease-bounce:  400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-elastic: 500ms cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  /* ===== Z-INDEX LAYERS ===== */
+  --z-base:     1;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    450;
+  --z-tooltip:  500;
+  --z-max:      9999;
+
+  /* ===== LAYOUT ===== */
+  --container-max:     1400px;
+  --container-pad:     1.5rem;
+  --navbar-height:     80px;
+  --section-py:        6rem;
+  --section-py-sm:     4rem;
+  --card-gap:          2rem;
+
+  /* ================================================================
+     QARHAMI BRAND PALETTE  — used by css/library.css
+     Reference these tokens anywhere: var(--indigo-500), etc.
+     ================================================================ */
+
+  /* ── Electric Indigo ── */
+  --indigo-50:  #eeebfc;
+  --indigo-100: #ccc0f7;
+  --indigo-200: #b3a1f3;
+  --indigo-300: #9076ee;
+  --indigo-400: #7a5cea;
+  --indigo-500: #5933e5;
+  --indigo-600: #512ed0;
+  --indigo-700: #3f24a3;
+  --indigo-800: #311c7e;
+  --indigo-900: #251560;
+  --indigo-500-rgb: 89, 51, 229;
+
+  /* ── Mint ── */
+  --mint-50:  #e7f8f4;
+  --mint-100: #b4eade;
+  --mint-200: #90e0cd;
+  --mint-300: #5dd2b7;
+  --mint-400: #3dc9a9;
+  --mint-500: #0dbc93;
+  --mint-600: #0cab86;
+  --mint-700: #098568;
+  --mint-800: #076751;
+  --mint-900: #054f3e;
+
+  /* ── Bittersweet ── */
+  --bittersweet-50:  #ffeeef;
+  --bittersweet-100: #ffcbcc;
+  --bittersweet-200: #ffb2b3;
+  --bittersweet-300: #ff8e90;
+  --bittersweet-400: #ff797b;
+  --bittersweet-500: #ff575a;
+  --bittersweet-600: #e84f52;
+  --bittersweet-700: #b53e40;
+  --bittersweet-800: #8c3032;
+  --bittersweet-900: #6b2526;
+
+  /* ── Princeton Orange ── */
+  --princeton-50:  #fff5e6;
+  --princeton-100: #ffdeb0;
+  --princeton-200: #ffcf8a;
+  --princeton-300: #ffb954;
+  --princeton-400: #ffab33;
+  --princeton-500: #ff9600;
+  --princeton-600: #e88900;
+  --princeton-700: #b56b00;
+  --princeton-800: #8c5300;
+  --princeton-900: #6b3f00;
+
+  /* ── Misc ── */
+  --bg-line: rgba(255, 255, 255, 0.05);
+}
+
+/* ================================================================
+   DARK MODE TOKENS
+   Applied when <html> has data-theme="dark"
+   ================================================================ */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --dm-bg:          #080910;
+  --dm-bg-card:     #141625;
+  --dm-bg-nav:      rgba(8, 9, 16, 0.9);
+  --dm-bg-section:  #0f1120;
+  --dm-bg-input:    #1b1e31;
+
+  /* Text */
+  --dm-text-primary:   #f8f8ff;
+  --dm-text-secondary: #d7daf4;
+  --dm-text-muted:     #9ca3c9;
+
+  /* Borders */
+  --dm-border:         rgba(186, 170, 255, 0.14);
+  --dm-border-strong:  rgba(216, 206, 255, 0.22);
+
+  /* Surface overlays */
+  --dm-surface-1: rgba(255, 255, 255, 0.04);
+  --dm-surface-2: rgba(255, 255, 255, 0.08);
+
+  /* Dark theme glow system */
+  --dm-gradient-page:
+    radial-gradient(circle at 18% 12%, rgba(132, 92, 255, 0.24) 0%, transparent 24%),
+    radial-gradient(circle at 82% 16%, rgba(112, 78, 255, 0.22) 0%, transparent 20%),
+    radial-gradient(circle at 68% 56%, rgba(102, 66, 255, 0.18) 0%, transparent 18%),
+    radial-gradient(circle at 50% 100%, rgba(13, 188, 147, 0.06) 0%, transparent 24%),
+    linear-gradient(180deg, #04050b 0%, #090b14 42%, #06070d 100%);
+  --dm-gradient-section:
+    linear-gradient(135deg, rgba(18, 19, 31, 0.98) 0%, rgba(10, 11, 20, 0.98) 100%);
+  --dm-gradient-card:
+    linear-gradient(135deg, rgba(22, 24, 40, 0.98) 0%, rgba(13, 14, 24, 0.98) 100%);
+  --dm-glow-soft: 0 20px 60px rgba(89, 51, 229, 0.18);
+  --dm-glow-strong: 0 28px 100px rgba(101, 64, 255, 0.34);
+  --dm-glow-panel: 0 0 0 1px rgba(179, 162, 255, 0.09), 0 24px 70px rgba(80, 45, 220, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --dm-text-shadow: 0 0 22px rgba(134, 104, 255, 0.14);
+  --dm-curtain-lines: repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 10px, rgba(0,0,0,0.04) 10px 22px);
+  --dm-center-glow: radial-gradient(circle at 50% 42%, rgba(117, 91, 255, 0.56) 0%, rgba(102, 72, 255, 0.3) 18%, rgba(72, 46, 186, 0.14) 34%, transparent 62%);
+  --dm-bottom-glow: radial-gradient(circle at 50% 100%, rgba(110, 84, 255, 0.5) 0%, rgba(75, 49, 194, 0.18) 24%, transparent 52%);
+}
+
+/* ===== RESPONSIVE FONT SIZES (Desktop override) ===== */
+@media (min-width: 1024px) {
+  :root {
+    --fs-4xl: 2.5rem;
+    --fs-5xl: 3.5rem;
+    --fs-6xl: 4rem;
+    --fs-7xl: 5rem;
+    --container-pad: 2rem;
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "plans": [
+    {
+      "name": "Premium",
+      "price": "$10",
+      "category":"control",
+      "features": {
+        "control": [
+          "Door lock/unlock",
+          "Engine Disable Kill Switch",
+          "Honk Horn",
+          "Shared Access",
+          "Unlimited Geofences"
+        ],
+        "category":"Track",
+        "track": [
+          "Vehicle Location Latency Every 1 Minute",
+          "Location on Demand",
+          "Location Address",
+          "Tracking History",
+          "Unlimited Geofences",
+          "Trip Timelines",
+          "Idling Alerts",
+          "Speeding Alerts",
+          "Driver Behaviour Events Hard Braking, Hard Acceleration, Hard Turns "
+        ],
+       
+        "secure": [
+          "*Hood Open Detection",
+          "Low Voltage Alerts",
+          "Tow Alerts",
+          "Tamper Alert",
+          "Backup Battery (Location Pings Even after unplugged)"
+        ],
+        
+        "Turo":[
+          "Turo Integration"
+        ]
+      },
+      "bgColor": "#FFD700",
+      "stripePriceId": "price_1QnCA0GPxCxPGMVTK5kRQyof"
+    },
+    {
+      "name": "Premium Plus",
+      "price": "$13",
+       "category":"control",
+      "features": {
+        "control": [
+          "Door lock/unlock",
+          "Engine Disable Kill Switch",
+          "Honk Horn",
+          "Shared Access",
+          "Unlimited Geofences"
+        ],
+        "category":"Track",
+        "track": [
+          "Vehicle Location Latency Every 30 Seconds",
+          "Location on Demand",
+          "Location Address",
+          "Tracking History",
+          "Unlimited Geofences",
+          "Trip Timelines",
+          "Idling Alerts",
+          "Speeding Alerts",
+          "Driver Behaviour Events (Hard Braking, Hard Acceleration, Hard Turns)"
+        ],
+        "secure": [
+          "Hood Open Detection",
+          "Low Voltage Alerts",
+          "Tow Alerts",
+          "Tamper Alert",
+          "Backup Battery (Location Pings Even after unplugged)"
+       
+        ],
+        "Turo":[
+          "Turo Integration"
+        ]
+      },
+      "bgColor": "#C0C0C0",
+      "stripePriceId": "price_1QnCA0GPxCxPGMVTEZeEY1NO"
+    },
+    {
+      "name": "Ultimate",
+      "price": "$15",
+      "category":"control",
+      "features": {
+        "control": [
+          "Door lock/unlock",
+          "Engine Disable Kill Switch",
+          "Honk Horn",
+          "Shared Access",
+          "Unlimited Geofences"
+        ],
+        "category":"Track",
+        "track": [
+          "Vehicle Location Latency (Every 15 Seconds)",
+          "Location on Demand",
+          "Location Address",
+          "Tracking History",
+          "Unlimited Geofences",
+          "Trip Timelines",
+          "Idling Alerts",
+          "Speeding Alerts",
+          "Driver Behaviour Events (Hard Braking, Hard Acceleration, Hard Turns)"
+        ],
+        "secure": [
+          "Hood Open Detection",
+          "Low Voltage Alerts",
+          "Tow Alerts",
+          "Tamper Alert",
+          "Backup Battery (Location Pings Even after unplugged)"
+        ],
+        "Turo":[
+          "Turo Integration"
+        ]
+      },
+      "bgColor": "#CD7F32",
+      "stripePriceId": "price_1QnCA0GPxCxPGMVTmIRDdt5j"
+    }
+  ]
+}

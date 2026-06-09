@@ -1,0 +1,23 @@
+# ============================================================
+# ROBOTS.TXT - TrackPro GPS Solutions
+# File: seo/robots.txt
+# Purpose: Controls which pages search engine crawlers may
+#          index. Place this file at the website root:
+#          https://www.trackprogps.com/robots.txt
+# ============================================================
+
+# Allow all well-behaved crawlers
+User-agent: *
+Allow: /
+
+# Block access to development / admin paths (if added later)
+Disallow: /admin/
+Disallow: /private/
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Crawl-delay hint (seconds) — optional, not all bots respect it
+Crawl-delay: 1
+
+# XML Sitemap location
+Sitemap: https://www.trackprogps.com/seo/sitemap.xml

@@ -1,0 +1,340 @@
+[data-aos],
+.reveal-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ============================================================
+   ANIMATIONS STYLESHEET - TrackPro GPS Solutions
+
+   File: css/animations.css
+   Purpose: CSS keyframe animations, AOS (Animate on Scroll)
+            custom overrides, GSAP helper classes, loading
+            states, hover micro-interactions, and reveal
+            transitions used across all pages.
+
+   LOAD ORDER: 8th — after footer.css
+   ============================================================ */
+
+/* ===== AOS CUSTOM OVERRIDES ===== */
+/* AOS library is loaded via CDN; these are style tweaks */
+[data-aos] {
+  pointer-events: none;
+}
+[data-aos].aos-animate {
+  pointer-events: auto;
+}
+
+/* Faster easing curve for premium feel */
+[data-aos][data-aos-easing="ease-out-back"] {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-aos="fade-up"] {
+  transform: translateY(30px);
+  opacity: 0;
+}
+[data-aos="fade-up"].aos-animate {
+  transform: translateY(0);
+  opacity: 1;
+}
+[data-aos="fade-down"] {
+  transform: translateY(-30px);
+  opacity: 0;
+}
+[data-aos="fade-down"].aos-animate {
+  transform: translateY(0);
+  opacity: 1;
+}
+[data-aos="fade-left"] {
+  transform: translateX(40px);
+  opacity: 0;
+}
+[data-aos="fade-left"].aos-animate {
+  transform: translateX(0);
+  opacity: 1;
+}
+[data-aos="fade-right"] {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+[data-aos="fade-right"].aos-animate {
+  transform: translateX(0);
+  opacity: 1;
+}
+[data-aos="zoom-in"] {
+  transform: scale(0.92);
+  opacity: 0;
+}
+[data-aos="zoom-in"].aos-animate {
+  transform: scale(1);
+  opacity: 1;
+}
+[data-aos="flip-up"] {
+  transform: perspective(600px) rotateX(30deg);
+  opacity: 0;
+}
+[data-aos="flip-up"].aos-animate {
+  transform: perspective(600px) rotateX(0deg);
+  opacity: 1;
+}
+
+/* ===== GSAP INITIAL STATES ===== */
+/* Classes added by GSAP before animation runs */
+.gsap-hidden   { opacity: 0; visibility: hidden; }
+.gsap-from-up  { opacity: 0; transform: translateY(40px); }
+.gsap-from-left{ opacity: 0; transform: translateX(-40px); }
+.gsap-from-right{opacity: 0; transform: translateX(40px); }
+.gsap-from-scale{ opacity: 0; transform: scale(0.88); }
+
+/* ===== CORE KEYFRAMES ===== */
+
+/* Float — gentle up-down */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+.anim-float { animation: float 4s ease-in-out infinite; }
+.anim-float-slow { animation: float 6s ease-in-out infinite; }
+.anim-float-fast { animation: float 2.5s ease-in-out infinite; }
+
+/* Pulse ring */
+@keyframes pulseRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.anim-pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulseRing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Spin */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.anim-spin        { animation: spin 20s linear infinite; }
+.anim-spin-slow   { animation: spin 30s linear infinite; }
+.anim-spin-fast   { animation: spin 2s linear infinite; }
+.anim-spin-reverse{ animation: spin 20s linear infinite reverse; }
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.35); }
+  50%       { box-shadow: 0 0 50px rgba(var(--color-primary-rgb), 0.70); }
+}
+.anim-glow { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* Shimmer — loading skeleton */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--color-bg-gray) 25%,
+    var(--color-border)  50%,
+    var(--color-bg-gray) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* Gradient flow */
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.anim-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientFlow 4s ease infinite;
+}
+
+/* Slide in from bottom */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale up */
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Bounce in */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== ANIMATION UTILITY CLASSES ===== */
+.anim-fade-in     { animation: fadeIn      0.6s ease both; }
+.anim-slide-up    { animation: slideInUp   0.7s ease both; }
+.anim-slide-left  { animation: slideInLeft 0.7s ease both; }
+.anim-slide-right { animation: slideInRight 0.7s ease both; }
+.anim-scale-up    { animation: scaleUp     0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-bounce-in   { animation: bounceIn    0.8s cubic-bezier(0.68,-0.55,0.27,1.55) both; }
+
+/* Delay utilities */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+
+/* ===== HOVER MICRO-INTERACTIONS ===== */
+
+/* Tilt card effect (handled via JS, CSS defines transition) */
+.tilt-card { transition: transform 0.15s ease; transform-style: preserve-3d; }
+
+/* Magnetic button — JS adds inline transform */
+.magnetic-btn { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Underline reveal */
+.underline-hover {
+  position: relative;
+}
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--ease-base);
+}
+.underline-hover:hover::after { width: 100%; }
+
+/* Text glitch (decorative) */
+@keyframes glitch {
+  0%, 100% { clip-path: inset(50% 0 30% 0); transform: translate(-4px, 0); }
+  20%       { clip-path: inset(20% 0 60% 0); transform: translate(4px, 0); }
+  40%       { clip-path: inset(80% 0 5% 0);  transform: translate(-4px, 0); }
+  60%       { clip-path: inset(10% 0 85% 0); transform: translate(4px, 0); }
+  80%       { clip-path: inset(60% 0 25% 0); transform: translate(-4px, 0); }
+}
+
+/* ===== PARTICLE DOT GRID (CSS fallback when JS particles disabled) ===== */
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(var(--color-primary-rgb), 0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ===== NUMBER COUNTER ANIMATION (triggered by JS) ===== */
+.counter-value {
+  display: inline-block;
+  transition: none;
+}
+
+/* ===== PROGRESS BAR ANIMATION ===== */
+.progress-bar {
+  width: 100%; height: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  width: 0%;
+  transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.progress-fill.animated { width: var(--target-width, 0%); }
+
+/* ===== TIMELINE CONNECTOR ===== */
+@keyframes lineGrow {
+  from { scaleY: 0; }
+  to   { scaleY: 1; }
+}
+
+/* ===== ORBIT ANIMATION (for circular tech diagram) ===== */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+.orbit-item { animation: orbit 8s linear infinite; }
+.orbit-item:nth-child(2) { animation-delay: -2s; }
+.orbit-item:nth-child(3) { animation-delay: -4s; }
+.orbit-item:nth-child(4) { animation-delay: -6s; }
+
+/* ===== TYPEWRITER CURSOR ===== */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typed-cursor {
+  display: inline-block;
+  width: 3px;
+  background: var(--color-primary);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursorBlink 0.8s step-end infinite;
+}
+
+/* ===== STAGGER CHILDREN (parent class) ===== */
+/* JS adds .visible class, children animate sequentially */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger-children.visible > *:nth-child(1)  { opacity: 1; transform: none; transition-delay: 0.0s; }
+.stagger-children.visible > *:nth-child(2)  { opacity: 1; transform: none; transition-delay: 0.1s; }
+.stagger-children.visible > *:nth-child(3)  { opacity: 1; transform: none; transition-delay: 0.2s; }
+.stagger-children.visible > *:nth-child(4)  { opacity: 1; transform: none; transition-delay: 0.3s; }
+.stagger-children.visible > *:nth-child(5)  { opacity: 1; transform: none; transition-delay: 0.4s; }
+.stagger-children.visible > *:nth-child(6)  { opacity: 1; transform: none; transition-delay: 0.5s; }
+.stagger-children.visible > *:nth-child(7)  { opacity: 1; transform: none; transition-delay: 0.6s; }
+.stagger-children.visible > *:nth-child(8)  { opacity: 1; transform: none; transition-delay: 0.7s; }
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-aos] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

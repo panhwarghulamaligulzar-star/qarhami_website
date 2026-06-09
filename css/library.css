@@ -1,0 +1,731 @@
+/* ================================================================
+   QARHAMI CUSTOM CSS LIBRARY  v1.0.0
+   File:    css/library.css
+   Purpose: Self-contained design-system for qarhami-website.
+            Drop any class name below onto any HTML element.
+
+   Load Order: After variables.css and style.css
+
+   Sections:
+     1. Self-Hosted Fonts (@font-face)  — WOFF2 primary, TTF fallback
+     2. Font Utility Classes
+     3. Heading Classes           .h1 – .h6
+     4. Paragraph & Body Text     .Paragraph-M, .paragraph-MD-M …
+     5. Button Classes            .btn-large, .btn-circle …
+     6. Input Field Classes       .input-field, .input-field-disabled
+     7. Tag & Status Badge Classes
+     8. Layout & Overlay Helpers
+   ================================================================ */
+
+
+/* ================================================================
+   1. SELF-HOSTED FONTS
+   • WOFF2 is the best format for SEO & performance (30 % smaller
+     than WOFF, supported by all modern browsers).
+   • font-display:swap  — text renders immediately with the system
+     font, then swaps when the custom font is ready (avoids FOIT,
+     improves CLS / Core Web Vitals).
+   ================================================================ */
+
+/* — Nexa Heavy  (headings, bold display text) — */
+@font-face {
+  font-family: 'NexaHeavy';
+  src: url('../assets/fonts/nexa/Nexa-Heavy.woff2') format('woff2'),
+       url('../assets/fonts/nexa/Nexa-Heavy.ttf')   format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Nexa ExtraLight  (large decorative / hero text) — */
+@font-face {
+  font-family: 'NexaExtraLight';
+  src: url('../assets/fonts/nexa/Nexa-ExtraLight.woff2') format('woff2'),
+       url('../assets/fonts/nexa/Nexa-ExtraLight.ttf')   format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Poppins Light (300) — */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins/Poppins-Light.woff2') format('woff2'),
+       url('../assets/fonts/Poppins/Poppins-Light.ttf')   format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Poppins Regular (400) — */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins/Poppins-Regular.woff2') format('woff2'),
+       url('../assets/fonts/Poppins/Poppins-Regular.ttf')   format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Poppins Medium (500) — */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins/Poppins-Medium.woff2') format('woff2'),
+       url('../assets/fonts/Poppins/Poppins-Medium.ttf')   format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Poppins SemiBold (600) — */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins/Poppins-SemiBold.woff2') format('woff2'),
+       url('../assets/fonts/Poppins/Poppins-SemiBold.ttf')   format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* — Poppins Bold (700) — */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins/Poppins-Bold.woff2') format('woff2'),
+       url('../assets/fonts/Poppins/Poppins-Bold.ttf')   format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ================================================================
+   2. FONT UTILITY CLASSES
+   Usage: add the class to any element to apply a typeface.
+   ================================================================ */
+
+/* — Nexa — */
+.font-nexa        { font-family: 'NexaHeavy',     sans-serif; font-weight: 900; }
+.font-nexa-light  { font-family: 'NexaExtraLight', sans-serif; font-weight: 200; }
+
+/* — Poppins (use weight helpers below to change weight) — */
+.font-poppins          { font-family: 'Poppins', sans-serif; font-weight: 500; }
+.font-poppins-light    { font-family: 'Poppins', sans-serif; font-weight: 300; }
+.font-poppins-regular  { font-family: 'Poppins', sans-serif; font-weight: 400; }
+.font-poppins-semibold { font-family: 'Poppins', sans-serif; font-weight: 600; }
+.font-poppins-bold     { font-family: 'Poppins', sans-serif; font-weight: 700; }
+
+/* — Font Weight Helpers — */
+.fw-light    { font-weight: 300; }
+.fw-normal   { font-weight: 400; }
+.fw-medium   { font-weight: 500; }
+.fw-semibold { font-weight: 600; }
+.fw-bold     { font-weight: 700; }
+.fw-black    { font-weight: 900; }
+
+
+/* ================================================================
+   3. HEADING CLASSES  (.h1 – .h6)
+   Apply to any element:  <p class="h2">Big Title</p>
+   Uses NexaHeavy — the primary display/heading typeface.
+   ================================================================ */
+
+.h1 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   64px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: rgba(0, 0, 0, 0.698);          /* #000000B2 */
+}
+
+.h2 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   48px;
+  font-weight: 900;
+  line-height: 72px;
+  color: rgba(0, 0, 0, 0.898);          /* #000000E5 */
+}
+
+.h3 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   36px;
+  font-weight: 900;
+  line-height: 54.58px;
+  color: #000000;
+}
+
+.h4 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   28px;
+  font-weight: 900;
+  line-height: 54.58px;
+  color: #000000;
+}
+
+.h5 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   20px;
+  font-weight: 900;
+  line-height: normal;
+  color: rgba(0, 0, 0, 0.898);          /* #000000E5 */
+}
+
+.h6 {
+  font-family: 'NexaHeavy', sans-serif;
+  font-size:   18px;
+  font-weight: 400;
+  line-height: normal;
+  color: rgba(0, 0, 0, 0.9);            /* black/90 */
+}
+
+
+/* ================================================================
+   4. PARAGRAPH & BODY TEXT CLASSES
+   Uses Poppins — the primary body/UI typeface.
+   ================================================================ */
+
+/* Standard body copy — Poppins 400 16px */
+.Paragraph-M {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Medium-weight body copy */
+.paragraph-MD-M {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: rgba(0, 0, 0, 0.898);          /* #000000E5 */
+}
+
+/* Generic typography helper (same as Paragraph-M) */
+.typography {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Semi-bold label text */
+.paragraph-smb-M {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.898);          /* #000000E5 */
+}
+
+/* Extra-large body copy */
+.paragraph-XL {
+  font-family: 'Poppins', sans-serif;
+  font-size:   20px;
+  font-weight: 400;
+  line-height: normal;
+  color: rgba(0, 0, 0, 0.70);
+}
+
+/* Large body copy / captions */
+.paragraph-L {
+  font-family: 'Poppins', sans-serif;
+  font-size:   14px;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgba(0, 0, 0, 0.70);
+}
+
+/* Small body copy */
+.Paragraph-SM {
+  font-family: 'Poppins', sans-serif;
+  font-size:   14px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.698);          /* #000000B2 */
+}
+
+/* Field placeholder / hint text */
+.fieldPlaceholder {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+
+/* ================================================================
+   5. BUTTON CLASSES
+   Primary color: Electric Indigo  (var(--indigo-*))
+   All buttons ship with a smooth 0.25s hover transition.
+   ================================================================ */
+
+/* ── Large full-width CTA button ── */
+.btn-large {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           100%;
+  height:          52px;
+  border-radius:   26px;
+  padding:         14px;
+  gap:             10px;
+  color:           #fff;
+  font-family:     'Poppins', sans-serif;
+  font-size:       16px;
+  font-weight:     500;
+  background-color: var(--indigo-500);
+  border:          none;
+  cursor:          pointer;
+  transition:      background-color 0.25s ease;
+}
+.btn-large:hover { background-color: var(--indigo-600); color: #fff; }
+
+/* ── Circular icon button ── */
+.btn-circle {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  gap:              10px;
+  width:            40px;
+  height:           40px;
+  padding:          12px;
+  border-radius:    28px;
+  background-color: rgba(0, 0, 0, 0.06);
+  border:           none;
+  cursor:           pointer;
+  box-shadow:       none !important;
+  transition:       background-color 0.25s ease;
+}
+.btn-circle:hover { background-color: rgba(0, 0, 0, 0.10); }
+
+/* ── Small rectangle button ── */
+.btn-sm-rectangle {
+  display:          inline-flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            186px;
+  height:           41px;
+  padding:          10px 22px;
+  gap:              6px;
+  border-radius:    4px;
+  background-color: var(--indigo-500);
+  font-family:      'Poppins', sans-serif;
+  font-size:        14px;
+  font-weight:      500;
+  line-height:      21px;
+  color:            #fff;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-sm-rectangle:hover { background-color: var(--indigo-600); color: #fff; }
+
+/* ── Extra-small pill button ── */
+.btn-xs {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            125px;
+  height:           31px;
+  padding:          5px 11px;
+  gap:              6px;
+  border-radius:    26px;
+  background-color: var(--indigo-500);
+  color:            #fff;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-xs:hover { background-color: var(--indigo-600); color: #fff; }
+
+/* ── Tiny pill button ── */
+.btn-sm-xs {
+  display:          flex;
+  justify-content:  flex-start;
+  align-items:      center;
+  width:            38px;
+  height:           31px;
+  padding:          5px 11px;
+  gap:              6px;
+  border-radius:    26px;
+  background-color: var(--indigo-500);
+  color:            #fff;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-sm-xs:hover { background-color: var(--indigo-600); }
+
+/* ── Medium square button (Mint border) ── */
+.btn-md-square {
+  width:         16%;
+  height:        60px;
+  border-radius: 17px;
+  border:        1px solid var(--mint-500);
+  background:    transparent;
+  cursor:        pointer;
+  transition:    background-color 0.25s ease, border-color 0.25s ease;
+}
+.btn-md-square:hover { background-color: var(--mint-50); }
+
+/* ── Small square button ── */
+.btn-sm-square {
+  width:         18%;
+  height:        70px;
+  border-radius: 17px;
+  background:    transparent;
+  border:        none;
+  cursor:        pointer;
+}
+
+/* ── Standalone icon button (square, rounded) ── */
+.btn-sm {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            52px;
+  height:           52px;
+  padding:          8px;
+  gap:              10px;
+  border-radius:    28px;
+  background-color: #f6f6f6;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-sm:hover { background-color: #e8e8e8; }
+
+/* ── View Vehicle pill button ── */
+.view-vehicle-btn {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            171px;
+  height:           auto;
+  padding:          5px 11px;
+  gap:              6px;
+  border-radius:    26px;
+  background-color: var(--indigo-500);
+  font-family:      'Poppins', sans-serif;
+  font-size:        14px;
+  font-weight:      500;
+  color:            #fff;
+  border:           none;
+  cursor:           pointer;
+  text-decoration:  none;
+  transition:       background-color 0.25s ease;
+}
+.view-vehicle-btn:hover { background-color: var(--indigo-600); color: #fff; }
+
+/* ── Close pill button (Indigo outlined) ── */
+.close-btn1 {
+  display:       flex;
+  align-items:   center;
+  width:         99px;
+  height:        31px;
+  padding:       5px 11px;
+  gap:           6px;
+  border-radius: 26px;
+  border:        1px solid var(--indigo-500);
+  background:    transparent;
+  cursor:        pointer;
+  transition:    background-color 0.25s ease;
+}
+.close-btn1:hover { background-color: var(--indigo-50); }
+
+/* ── Confirm / destructive action button (Bittersweet) ── */
+.confirm-btn {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            229px;
+  height:           52px;
+  padding:          14px;
+  gap:              10px;
+  border-radius:    26px;
+  background-color: var(--bittersweet-500);
+  color:            #fff;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.confirm-btn:hover { background-color: var(--bittersweet-600); }
+
+/* ── Cancel action button (Indigo tint) ── */
+.btn-cancel {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            229px;
+  height:           52px;
+  padding:          14px;
+  gap:              10px;
+  border-radius:    26px;
+  background-color: var(--indigo-50);
+  color:            var(--indigo-700);
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-cancel:hover { background-color: var(--indigo-100); }
+
+/* ── Medium rectangle icon button ── */
+.btn-md-rectangle {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            52px;
+  height:           52px;
+  padding:          8px;
+  gap:              10px;
+  border-radius:    28px;
+  background-color: #f6f6f6;
+  border:           none;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease;
+}
+.btn-md-rectangle:hover { background-color: #e8e8e8; }
+
+/* ── Collapse toggle pill button (Indigo outlined) ── */
+.collapse-button {
+  display:       flex;
+  justify-content: center;
+  align-items:   center;
+  padding:       5px 11px;
+  gap:           6px;
+  border-radius: 26px;
+  border:        1px solid var(--indigo-500) !important;
+  background:    transparent;
+  cursor:        pointer;
+  transition:    background-color 0.25s ease;
+}
+.collapse-button:hover { background-color: var(--indigo-50); }
+
+/* ── Back navigation round button ── */
+.btn-back {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  width:            44px;
+  height:           44px;
+  border-radius:    50%;
+  border:           1px solid var(--indigo-500);
+  color:            var(--indigo-500);
+  background:       transparent;
+  cursor:           pointer;
+  transition:       background-color 0.25s ease, color 0.25s ease;
+}
+.btn-back:hover { background-color: var(--indigo-500); color: #fff; }
+
+/* ── Medium filter / segmented button ── */
+.btn-md {
+  display:        flex;
+  justify-content: center;
+  align-items:    center;
+  height:         38px;
+  border-radius:  8px;
+  padding:        2px 11px;
+  border:         1px solid rgba(0, 0, 0, 0.10);
+  color:          rgba(0, 0, 0, 0.698);
+  background:     transparent;
+  font-family:    'Poppins', sans-serif;
+  cursor:         pointer;
+  transition:     all 0.25s ease;
+}
+.btn-md:hover { border-color: rgba(0, 0, 0, 0.25); background-color: rgba(0, 0, 0, 0.04); }
+
+/* ── Chip / label button ── */
+.btn-Chip {
+  display:        flex;
+  justify-content: center;
+  align-items:    center;
+  height:         34px;
+  padding:        5px 14px;
+  border-radius:  22px;
+  border:         1px solid rgba(0, 0, 0, 0.302);
+  background:     transparent;
+  cursor:         pointer;
+  transition:     all 0.25s ease;
+}
+.btn-Chip:hover { border-color: var(--indigo-500); color: var(--indigo-500); }
+
+/* ── Navbar Login button — outlined indigo pill ── */
+/* Usage: <a href="…" class="btn-login">Login</a>            */
+.btn-login {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  height:          40px;
+  padding:         0 22px;
+  border-radius:   40px;
+  border:          1.5px solid var(--indigo-500);
+  background:      transparent;
+  color:           var(--indigo-500);
+  font-family:     'Poppins', sans-serif;
+  font-size:       14px;
+  font-weight:     500;
+  line-height:     1;
+  text-decoration: none;
+  cursor:          pointer;
+  white-space:     nowrap;
+  transition:      background-color 0.25s ease, color 0.25s ease;
+}
+.btn-login:hover  { background-color: var(--indigo-50); color: var(--indigo-600); }
+.btn-login:active { background-color: var(--indigo-100); }
+
+/* ── Navbar Order Now button — filled indigo pill ── */
+/* Usage: <a href="…" class="btn-order-now">Order Now</a>    */
+.btn-order-now {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  height:          40px;
+  padding:         0 22px;
+  border-radius:   40px;
+  background-color: var(--indigo-500);
+  color:           #fff;
+  font-family:     'Poppins', sans-serif;
+  font-size:       14px;
+  font-weight:     500;
+  line-height:     1;
+  text-decoration: none;
+  cursor:          pointer;
+  border:          none;
+  white-space:     nowrap;
+  transition:      background-color 0.25s ease;
+}
+.btn-order-now:hover  { background-color: var(--indigo-600); color: #fff; }
+.btn-order-now:active { background-color: var(--indigo-700); }
+
+
+/* ================================================================
+   6. INPUT FIELD CLASSES
+   ================================================================ */
+
+/* ── Standard text input ── */
+.input-field {
+  display:          flex;
+  align-items:      center;
+  width:            100%;
+  height:           52px;
+  padding:          16px;
+  gap:              10px;
+  background-color: #f6f6f6;
+  border-radius:    6px;
+  border:           1px solid transparent;
+  outline:          none;
+  font-family:      'Poppins', sans-serif;
+  font-size:        16px;
+  font-weight:      400;
+  color:            rgba(0, 0, 0, 0.85);
+  transition:       border-color 0.25s ease, background-color 0.25s ease;
+}
+.input-field:hover  { border-color: #d1d6d4; }
+.input-field:focus  { border-color: var(--indigo-500); background-color: #fff; }
+.input-field::placeholder {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 400;
+  color:       #d7d7d7;
+  line-height: 24px;
+}
+
+/* ── Disabled / read-only input ── */
+.input-field-disabled {
+  display:          flex;
+  align-items:      center;
+  width:            100%;
+  height:           52px;
+  padding:          14px;
+  gap:              10px;
+  background-color: #f6f6f6;
+  border-radius:    6px;
+  border:           1px solid transparent;
+  outline:          none;
+  font-family:      'Poppins', sans-serif;
+  font-size:        16px;
+  font-weight:      400;
+  color:            rgba(0, 0, 0, 0.698);
+  cursor:           not-allowed;
+  pointer-events:   none;
+  transition:       border-color 0.25s ease;
+}
+.input-field-disabled:hover { border-color: #d1d6d4; }
+.input-field-disabled::placeholder {
+  font-family: 'Poppins', sans-serif;
+  font-size:   16px;
+  font-weight: 400;
+  color:       rgba(0, 0, 0, 0.698);
+  line-height: 24px;
+}
+
+
+/* ================================================================
+   7. TAG & STATUS BADGE CLASSES
+   ================================================================ */
+
+/* ── Ignition OFF  (Bittersweet / red) ── */
+.ignition-off-tag {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  gap:              2px;
+  height:           30px;
+  padding:          0 6px;
+  border-radius:    8px;
+  border:           1px solid var(--bittersweet-700);
+  background-color: var(--bittersweet-50);
+}
+
+/* ── Ignition ON  (Mint / green) ── */
+.ignition-on-tag {
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  height:           30px;
+  padding:          4px 8px;
+  gap:              4px;
+  border-radius:    8px;
+  border:           1px solid var(--mint-700);
+  background-color: var(--mint-50);
+}
+
+/* ── Active status icon badge ── */
+.active-status-tage {
+  display:        flex;
+  justify-content: center;
+  align-items:    center;
+  width:          32px;
+  height:         29px;
+  border-radius:  8px;
+  border:         1px solid var(--bittersweet-700);
+}
+
+
+/* ================================================================
+   8. LAYOUT & OVERLAY HELPERS
+   ================================================================ */
+
+/* ── Map / scrollable panel container ── */
+.mapBox-section {
+  overflow:      auto;
+  gap:           0;
+  border:        2px solid rgba(0, 0, 0, 0.10);
+  border-radius: 14px;
+}
+
+/* ── Full-screen loading overlay ── */
+.loading-screen {
+  position:         fixed;
+  inset:            0;
+  background-color: rgba(0, 0, 0, 0.50);
+  display:          flex;
+  justify-content:  center;
+  align-items:      center;
+  z-index:          var(--z-max, 9999);
+}
+
+/* ── Ant Design input font override ── */
+.ant-input {
+  font-family: 'Poppins', sans-serif;
+  color:       rgba(0, 0, 0, 0.698);
+}
