@@ -37,18 +37,15 @@
   <meta name="twitter:image" content="https://www.trackprogps.com/assets/images/og-image.jpg">
 
   <!-- ===== FAVICON ===== -->
-  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/logo.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo/QarhamiPdfLogo.png">
 
   <!-- ===== FONT PRELOADS (Core Web Vitals â€” eliminates FOIT on above-fold text) ===== -->
   <link rel="preload" href="assets/fonts/nexa/Nexa-Heavy.woff2"          as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Poppins/Poppins-Regular.woff2"  as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Poppins/Poppins-Medium.woff2"   as="font" type="font/woff2" crossorigin>
 
-  <!-- ===== THEME SCRIPT â€” must be inline/blocking to prevent flash of wrong theme ===== -->
-  <script>
-    (function(){var t=localStorage.getItem('qarhami-theme');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}})();
-  </script>
+  <script src="js/theme.js"></script>
 
   <!-- ===== CSS â€” Load in correct order ===== -->
   <link rel="stylesheet" href="css/variables.css">
@@ -70,37 +67,17 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <!-- ===== JSON-LD SCHEMA ===== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "TrackPro GPS",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "description": "Advanced GPS fleet tracking and asset management software for businesses.",
-    "url": "https://www.trackprogps.com",
-    "offers": {
-      "@type": "Offer",
-      "price": "29",
-      "priceCurrency": "USD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1240"
-    }
-  }
-  </script>
+  <script type="application/ld+json" src="data/schema.json"></script>
 </head>
 
 <body>
 
-  <!-- ===== NAVBAR ===== -->
+  <!-- ==================== NAVBAR SECTION ==================== -->
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
 
       <!-- Brand / Logo â€” SEO: <img> with descriptive alt, explicit width/height to prevent CLS -->
-      <a href="index.html" class="nav-brand" aria-label="Qarhami Home">
+      <a href="#" class="nav-brand" aria-label="Qarhami Home">
         <img
           src="assets/images/logo/logo.svg"
           alt="Qarhami"
@@ -115,19 +92,19 @@
       <!-- Desktop Menu -->
       <ul class="nav-menu" role="list">
         <li class="nav-item">
-          <a href="" class="nav-link active font-poppins-regular">Home</a>
+          <a href="#home" class="nav-link active font-poppins-regular">Home</a>
         </li>
         <li class="nav-item">
-          <a href="" class="nav-link font-poppins-regular">Pricing</a>
+          <a href="#" class="nav-link font-poppins-regular">Pricing</a>
         </li>
         <li class="nav-item">
-          <a href="" class="nav-link font-poppins-regular">Products</a>
+          <a href="#" class="nav-link font-poppins-regular">Products</a>
         </li>
         <li class="nav-item">
-          <a href="" class="nav-link font-poppins-regular">Contact us</a>
+          <a href="#" class="nav-link font-poppins-regular">Contact us</a>
         </li>
         <li class="nav-item">
-          <a href="" class="nav-link font-poppins-regular">Blogs</a>
+          <a href="#" class="nav-link font-poppins-regular">Blogs</a>
         </li>
         <li class="nav-item nav-item-more">
           <button
@@ -142,8 +119,8 @@
             </svg>
           </button>
           <ul class="nav-more-dropdown" id="moreDropdown" role="menu" aria-label="More pages">
-            <li><a href=""     class="nav-dropdown-item font-poppins-regular" role="menuitem">About Us</a></li>
-            <li><a href="" class="nav-dropdown-item font-poppins-regular" role="menuitem">Portfolio</a></li>
+            <li><a href="#" class="nav-dropdown-item font-poppins-regular" role="menuitem">About Us</a></li>
+            <li><a href="#" class="nav-dropdown-item font-poppins-regular" role="menuitem">Portfolio</a></li>
           </ul>
         </li>
       </ul>
@@ -169,8 +146,8 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a href="about.html" class="btn-login">Login</a>
-        <a href="pricing.html" class="btn-order-now">Order Now</a>
+        <a href="#" class="btn-login">Login</a>
+        <a href="#" class="btn-order-now">Order Now</a>
       </div>
 
       <!-- Hamburger (mobile) -->
@@ -182,23 +159,21 @@
     <!-- Mobile Menu -->
     <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
       <a href="#home"          class="nav-mobile-link active font-poppins-regular">Home</a>
-      <a href="pricing.html"   class="nav-mobile-link font-poppins-regular">Pricing</a>
-      <a href="services.html"  class="nav-mobile-link font-poppins-regular">Products</a>
-      <a href="contact.html"   class="nav-mobile-link font-poppins-regular">Contact us</a>
-      <a href="blog.html"      class="nav-mobile-link font-poppins-regular">Blogs</a>
-      <a href="about.html"     class="nav-mobile-link font-poppins-regular">About Us</a>
-      <a href="portfolio.html" class="nav-mobile-link font-poppins-regular">Portfolio</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">Pricing</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">Products</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">Contact us</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">Blogs</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">About Us</a>
+      <a href="#" class="nav-mobile-link font-poppins-regular">Portfolio</a>
       <div class="nav-mobile-divider"></div>
       <div class="nav-mobile-cta">
-        <a href="about.html"   class="btn-login  nav-mobile-btn">Login</a>
-        <a href="pricing.html" class="btn-order-now nav-mobile-btn">Order Now</a>
+        <a href="#" class="btn-login  nav-mobile-btn">Login</a>
+        <a href="#" class="btn-order-now nav-mobile-btn">Order Now</a>
       </div>
     </nav>
   </nav>
 
-  <!-- ================================================================
-       HERO SECTION
-       ================================================================ -->
+  <!-- ==================== HERO SECTION ==================== -->
   <section class="lp-hero" id="home" aria-label="Hero">
 
     <!-- â”€â”€ Brand identity watermark â€” right side, sits behind all content â”€â”€ -->
@@ -225,11 +200,11 @@
           across every vehicle, every booking, and every task.
         </p>
         <div class="lp-hero-actions">
-          <a href="contact.html" class="lp-btn-primary">Book a Demo</a>
+          <a href="#" class="lp-btn-primary">Book a Demo</a>
         </div>
         <p class="lp-hero-sub">
           Want to see how a Pro-Turo Host manages their fleet operations? <br/>
-          <a href="contact.html" class="lp-hero-sub-link">Book a Demo.</a>
+          <a href="#" class="lp-hero-sub-link">Book a Demo.</a>
         </p>
       </div>
 
@@ -240,11 +215,31 @@
         <!-- â”€â”€ DASHBOARD IMAGE (no frame) â”€â”€ -->
         <div class="lp-mockup lp-mockup-tablet">
           <img src="assets/images/deshboard/dashboard.png" alt="Fleet dashboard preview" class="lp-tablet-dashboard-img" loading="lazy" />
+          <div class="lp-tablet-card-mask lp-tablet-card-mask--second" aria-hidden="true"></div>
+          <img
+            src="assets/icons/ignationOff.png"
+            alt=""
+            class="lp-tablet-card-ignition"
+            id="tabletCardIgnition"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <div class="lp-tablet-card-speed" id="tabletCardSpeed" aria-hidden="true">
+            <span class="lp-tablet-card-speed-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.25"></circle>
+                <path d="M12 12l3.9-3.1"></path>
+                <path d="M8.1 9.7a5.4 5.4 0 0 1 7.8 0"></path>
+                <circle cx="12" cy="12" r="1.35"></circle>
+              </svg>
+            </span>
+            <span class="lp-tablet-card-speed-text">120 mph</span>
+          </div>
           <div class="lp-tablet-map-area" aria-hidden="true">
             <div class="lp-tablet-vehicle-marker lp-tablet-map-marker-1">
-              <div class="lp-tablet-marker-speed">120 km/h</div>
+              <div class="lp-tablet-marker-speed">120 mph</div>
               <img src="assets/icons/sub-marker-2.png" alt="" class="lp-tablet-marker-pin" loading="lazy" />
-              <img src="assets/icons/door-locked.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
+              <img src="assets/icons/lock.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
               <div class="lp-tablet-marker-name">
                 <span class="lp-marker-car">Honda Accord</span>
                 <span class="lp-marker-plate">CHP7889</span>
@@ -252,9 +247,9 @@
             </div>
 
             <div class="lp-tablet-vehicle-marker lp-tablet-map-marker-2">
-              <div class="lp-tablet-marker-speed">96 km/h</div>
+              <div class="lp-tablet-marker-speed">96 mph</div>
               <img src="assets/icons/sub-marker-2.png" alt="" class="lp-tablet-marker-pin" loading="lazy" />
-              <img src="assets/icons/door-unlocked.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
+              <img src="assets/icons/lock.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
               <div class="lp-tablet-marker-name">
                 <span class="lp-marker-car">Toyota Camry</span>
                 <span class="lp-marker-plate">BZN2451</span>
@@ -262,9 +257,9 @@
             </div>
 
             <div class="lp-tablet-vehicle-marker lp-tablet-map-marker-3">
-              <div class="lp-tablet-marker-speed">108 km/h</div>
+              <div class="lp-tablet-marker-speed">108 mph</div>
               <img src="assets/icons/sub-marker-2.png" alt="" class="lp-tablet-marker-pin" loading="lazy" />
-              <img src="assets/icons/door-locked.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
+              <img src="assets/icons/lock.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
               <div class="lp-tablet-marker-name">
                 <span class="lp-marker-car">Nissan Altima</span>
                 <span class="lp-marker-plate">KTR6402</span>
@@ -272,9 +267,9 @@
             </div>
 
             <div class="lp-tablet-vehicle-marker lp-tablet-map-marker-4">
-              <div class="lp-tablet-marker-speed">88 km/h</div>
+              <div class="lp-tablet-marker-speed">88 mph</div>
               <img src="assets/icons/sub-marker-2.png" alt="" class="lp-tablet-marker-pin" loading="lazy" />
-              <img src="assets/icons/door-unlocked.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
+              <img src="assets/icons/lock.png" alt="" class="lp-tablet-marker-lock" loading="lazy" />
               <div class="lp-tablet-marker-name">
                 <span class="lp-marker-car">Kia Sportage</span>
                 <span class="lp-marker-plate">RSD9326</span>
@@ -288,9 +283,9 @@
           <img src="assets/images/deshboard/mobile.png" alt="Mobile dashboard preview" class="lp-mobile-dashboard-img" loading="lazy" />
           <div class="lp-mobile-map-area" aria-hidden="true">
             <div class="lp-mobile-vehicle-marker lp-mobile-map-marker-1 is-moving">
-              <div class="lp-mobile-marker-speed">82 km/h</div>
+              <div class="lp-mobile-marker-speed">82 mph</div>
               <img src="assets/icons/sub-marker-3.png" alt="" class="lp-mobile-marker-pin" loading="lazy" />
-              <img src="assets/icons/door-locked.png" alt="" class="lp-mobile-marker-lock" loading="lazy" />
+              <img src="assets/icons/lock.png" alt="" class="lp-mobile-marker-lock" loading="lazy" />
               <div class="lp-mobile-marker-name">
                 <span class="lp-mobile-marker-car">Honda Civic</span>
                 <span class="lp-mobile-marker-plate">QRT2451</span>
@@ -300,23 +295,23 @@
           <div class="lp-mobile-action-card" role="group" aria-label="Qore control actions">
             <p class="lp-mobile-action-title">Qore Control</p>
             <div class="lp-qore-action-grid">
-              <button type="button" class="lp-qore-action-btn is-active" data-action="lock" aria-label="Lock vehicle">
+              <button type="button" class="lp-qore-action-btn is-active" data-action="lock" data-btn="lock" data-arrow-target="lock" aria-label="Lock vehicle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
                 Lock
               </button>
-              <button type="button" class="lp-qore-action-btn" data-action="unlock" aria-label="Unlock vehicle">
+              <button type="button" class="lp-qore-action-btn" data-action="unlock" data-btn="unlock" data-arrow-target="unlock" aria-label="Unlock vehicle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M16 10V7a4 4 0 00-8 0"/></svg>
                 Unlock
               </button>
-              <button type="button" class="lp-qore-action-btn" data-action="kill" aria-label="Kill engine">
+              <button type="button" class="lp-qore-action-btn" data-action="kill" data-btn="kill-engine" data-arrow-target="kill-engine" aria-label="Kill engine">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v7"/><path d="M6.2 6.2a8 8 0 1011.3 0"/></svg>
                 Kill
               </button>
-              <button type="button" class="lp-qore-action-btn" data-action="enable" aria-label="Enable engine">
+              <button type="button" class="lp-qore-action-btn" data-action="enable" data-btn="enable-engine" data-arrow-target="enable-engine" aria-label="Enable engine">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                 Enable
               </button>
-              <button type="button" class="lp-qore-action-btn" data-action="honk" aria-label="Honk horn">
+              <button type="button" class="lp-qore-action-btn" data-action="honk" data-btn="horn" data-arrow-target="horn" aria-label="Honk horn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h4l6 4V7l-6 4H4z"/><path d="M18 9a5 5 0 010 6"/></svg>
                 Honk
               </button>
@@ -329,9 +324,7 @@
     </div>
   </section>
 
-  <!-- ================================================================
-       ONE DEVICE BANNER â€” dark
-       ================================================================ -->
+  <!-- ==================== QORE CONTROL SECTION ==================== -->
   <section class="lp-one-device" id="features" aria-labelledby="od-title">
     <div class="lp-one-device-container">
       <div class="lp-one-device-header">
@@ -343,31 +336,31 @@
         <div class="lp-qore-glow" aria-hidden="true"></div>
 
         <div class="lp-qore-popups" aria-live="polite">
-          <article class="lp-qore-popup left top" data-feature="lock">
+          <article class="lp-qore-popup left top" data-feature="lock" data-card-target="lock" data-arrow-from="lock">
             <span class="lp-qore-popup-label">Door Security</span>
             <h3>Lock Vehicle</h3>
             <p>Secure the car instantly after guest checkout or when suspicious activity is detected.</p>
           </article>
 
-          <article class="lp-qore-popup left bottom" data-feature="unlock">
+          <article class="lp-qore-popup left bottom" data-feature="unlock" data-card-target="unlock" data-arrow-from="unlock">
             <span class="lp-qore-popup-label">Guest Access</span>
             <h3>Unlock Vehicle</h3>
             <p>Remotely unlock doors for approved drivers without physical key handover.</p>
           </article>
 
-          <article class="lp-qore-popup right top" data-feature="kill">
+          <article class="lp-qore-popup right top" data-feature="kill" data-card-target="kill-engine" data-arrow-from="kill-engine">
             <span class="lp-qore-popup-label">Theft Prevention</span>
             <h3>Kill Engine</h3>
             <p>Immobilize the engine to stop unauthorized movement and protect your fleet.</p>
           </article>
 
-          <article class="lp-qore-popup right mid" data-feature="enable">
+          <article class="lp-qore-popup right mid" data-feature="enable" data-card-target="enable-engine" data-arrow-from="enable-engine">
             <span class="lp-qore-popup-label">Trip Ready</span>
             <h3>Enable Engine</h3>
             <p>Re-enable ignition once all checks are complete and the trip is approved.</p>
           </article>
 
-          <article class="lp-qore-popup right bottom" data-feature="honk">
+          <article class="lp-qore-popup right bottom" data-feature="honk" data-card-target="horn" data-arrow-from="horn">
             <span class="lp-qore-popup-label">Quick Locate</span>
             <h3>Horn Alert </h3>
             <p>Trigger the horn to help guests locate vehicles quickly in crowded parking lots.</p>
@@ -377,26 +370,24 @@
         <div class="lp-qore-dock" data-qore-dock aria-hidden="true"></div>
 
         <div class="lp-qore-connectors" aria-hidden="true">
-          <svg class="lp-qore-connectors-svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <svg class="lp-qore-connectors-svg" id="connectors-svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true">
             <defs>
-              <marker id="lp-qore-arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M0 1L8 5L0 9" />
+              <marker id="ah" markerWidth="10" markerHeight="6" refX="10" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0 0L10 3L0 6Z" />
               </marker>
             </defs>
-            <path class="lp-qore-connector lock" data-connector="lock" />
-            <path class="lp-qore-connector unlock" data-connector="unlock" />
-            <path class="lp-qore-connector kill" data-connector="kill" />
-            <path class="lp-qore-connector enable" data-connector="enable" />
-            <path class="lp-qore-connector honk" data-connector="honk" />
+            <path class="lp-qore-connector lock" data-connector="lock" data-arrow-path="lock" />
+            <path class="lp-qore-connector unlock" data-connector="unlock" data-arrow-path="unlock" />
+            <path class="lp-qore-connector kill" data-connector="kill" data-arrow-path="kill-engine" />
+            <path class="lp-qore-connector enable" data-connector="enable" data-arrow-path="enable-engine" />
+            <path class="lp-qore-connector honk" data-connector="honk" data-arrow-path="horn" />
           </svg>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================================================================
-       TURO INTEGRATION & AUTOMATION
-       ================================================================ -->
+  <!-- ==================== TURO INTEGRATION SECTION ==================== -->
   <section class="lp-feature-section lp-integration-section" id="integration" aria-labelledby="ti-title">
     <div class="lp-hero-bg-mark lp-integration-bg-mark anim-spin-slow" aria-hidden="true">
       <img
@@ -453,10 +444,10 @@
         <div class="lp-real-phone lp-integration-phone" data-integration-phone>
           <img src="assets/images/deshboard/mobile.png" alt="Turo integration mobile dashboard preview" loading="lazy" />
             <div class="lp-phone-float lp-phone-float-1">
-              <span class="float-dot" style="background:#0dbc93;"></span> Trip Started
+              <span class="float-dot float-dot--mint"></span> Trip Started
             </div>
             <div class="lp-phone-float lp-phone-float-2">
-              <span class="float-dot" style="background:#5933e5;"></span> Turo Synced âœ“
+              <span class="float-dot float-dot--indigo"></span> Turo Synced âœ“
             </div>
           </div>
         </div>
@@ -465,9 +456,7 @@
   </section>
 
 
-    <!-- ================================================================
-       PRODUCTS â€” 3-card grid
-       ================================================================ -->
+  <!-- ==================== PRODUCTS SECTION ==================== -->
   <section class="lp-one-device" id="features" aria-labelledby="od-title">
     <div class="lp-one-device-container">
       <div class="lp-product-header">
@@ -483,7 +472,7 @@
           <div class="lp-product-card-body">
             <h3>Track</h3>
             <p>Hardwired | Kill Switch | Door Lock/Unlock | Horn | Hood Detection &hellip;&amp; More</p>
-            <a href="contact.html" class="lp-product-card-btn">Get Now</a>
+            <a href="#" class="lp-product-card-btn">Get Now</a>
           </div>
         </article>
 
@@ -494,7 +483,7 @@
           <div class="lp-product-card-body">
             <h3>OBD</h3>
             <p>Plug &amp; Play<br>Engine Diagnostics</p>
-            <a href="contact.html" class="lp-product-card-btn">Get Now</a>
+            <a href="#" class="lp-product-card-btn">Get Now</a>
           </div>
         </article>
 
@@ -505,20 +494,20 @@
           <div class="lp-product-card-body">
             <h3>Track+</h3>
             <p>Hardwired | Engine Diagnostics | Kill Switch | Door Lock/Unlock | Horn | Hood Detection &hellip;&amp; More</p>
-            <a href="contact.html" class="lp-product-card-btn">Get Now</a>
+            <a href="#" class="lp-product-card-btn">Get Now</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================================================================
-       TRACK
-       ================================================================ -->
-  <section class="lp-feature-section" id="track" aria-labelledby="track-title" style="margin:0;padding:0;background:none; position:relative;">
+  <!-- ==================== TRACKING MAP SECTION ==================== -->
+  <section class="lp-feature-section lp-track-section" id="track" aria-labelledby="track-title">
    
-    <div id="track-map-section" style="width:100vw;height:calc(100vh - 1px);min-height:400px;position:relative;z-index:1;margin:0;padding:0;overflow:hidden;background:none;">
-       <div style="position: absolute; margin-top: 150px; margin-left: 700px; z-index: 1000;"><h1 style="font-size: 40px;  color: #5933e5; max-width: 600px; font-weight: 800; text-shadow: 2px 4px 5px rgba(0, 0, 0, 0.3); opacity:0.7 ; text-align: center;">Qarhami Advance Trips Tracking System</h1></div>
+    <div id="track-map-section" class="track-map-section-shell">
+      <div class="track-map-title-wrap">
+        <h1 id="track-title" class="track-map-title">Qarhami Advance Trips Tracking System</h1>
+      </div>
       <div class="track-map__mobile-mockup" aria-hidden="true">
         <div class="track-map__phone-shell">
           <div class="track-map__phone-notch"></div>
@@ -545,258 +534,26 @@
           </div>
         </div>
       </div>
-      <div id="trackMap" style="width:100vw;height:100%;position:absolute;top:0;left:0;z-index:2;margin:0;padding:0;background:none;"></div>
+      <div id="trackMap" class="track-map-canvas"></div>
     </div>
   </section>
 
-  <!-- ================================================================
-       SECURE
-       ================================================================ -->
-
-  <!-- ================================================================
-       MAINTENANCE â€” dark green
-       ================================================================ -->
+  <!-- ==================== MAINTENANCE SECTION ==================== -->
   <section class="lp-maintenance-upgrade scroll-wrapper" id="maintenance" aria-labelledby="maint-title">
-    <style>
-      .lp-maintenance-upgrade.scroll-wrapper {
-        position: relative;
-        height: 220vh;
-        min-height: 220vh;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible;
-        /* background: transparent !important; */
-        border-radius: 0 !important;
-        box-shadow: none !important;
-  
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-upgrade__shell {
-        position: relative;
-        height: 220vh;
-        min-height: 220vh;
-       
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .scene {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        overflow: hidden;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .bg {
-        position: absolute;
-        inset: 0;
-        background: transparent;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .bg::before {
-        content: none;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline {
-        display: none;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span {
-        position: absolute;
-        bottom: 0;
-        width: 18px;
-        border-radius: 10px 10px 0 0;
-        background: linear-gradient(180deg, rgba(94,106,143,0.26), rgba(32,45,75,0.62));
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(1) { left: 4%; height: 60px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(2) { left: 12%; height: 92px; width: 24px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(3) { left: 20%; height: 70px; width: 20px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(4) { left: 28%; height: 110px; width: 28px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(5) { left: 68%; height: 82px; width: 22px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(6) { left: 77%; height: 118px; width: 28px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(7) { left: 86%; height: 66px; width: 20px; }
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline span:nth-child(8) { left: 93%; height: 96px; width: 28px; }
-
-      .lp-maintenance-upgrade.scroll-wrapper .road {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 220px;
-        background:
-          linear-gradient(180deg, rgba(255,255,255,0.05), transparent 26px),
-          linear-gradient(180deg, #1c2438 0%, #10172a 100%);
-        border-top: 1px solid rgba(255,255,255,0.09);
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .track-line {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
-        height: 6px;
-        transform: translateY(-50%);
-        overflow: hidden;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .track-line::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: repeating-linear-gradient(
-          90deg,
-          rgba(255,255,255,0.88) 0 78px,
-          transparent 78px 140px
-        );
-        opacity: 0.85;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-shoulder {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 18px;
-        height: 2px;
-        background: linear-gradient(90deg, rgba(13,188,147,0.16), rgba(255,255,255,0.4), rgba(89,51,229,0.18));
-        opacity: 0.55;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle {
-        display: block;
-        width: clamp(150px, 17vw, 210px);
-        height: auto;
-        object-fit: contain;
-        object-position: center center;
-        transform: scaleX(-1);
-        filter: drop-shadow(0 26px 26px rgba(0, 0, 0, 0.38));
-        pointer-events: none;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-group {
-        position: absolute;
-        left: 0;
-        bottom: 60px;
-        z-index: 3;
-        will-change: transform;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alerts {
-        position: absolute;
-        left: 50%;
-        bottom: calc(100% + 18px);
-        width: min(280px, 42vw);
-        transform: translateX(-50%);
-        pointer-events: none;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert {
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 18px;
-        background: #ffffff;
-        border: 1px solid rgba(15, 23, 42, 0.12);
-        box-shadow:
-          0 18px 48px rgba(15, 23, 42, 0.16),
-          0 0 0 1px rgba(255, 255, 255, 0.7) inset;
-        transform: translate(-50%, 18px) scale(0.96);
-        opacity: 0;
-        transition: opacity 0.35s ease, transform 0.35s ease;
-        backdrop-filter: blur(10px);
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert.is-active {
-        opacity: 1;
-        transform: translate(-50%, 0) scale(1);
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert__row {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert__icon {
-        flex: 0 0 38px;
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(135deg, rgba(255, 184, 0, 0.18), rgba(255, 107, 53, 0.14));
-        color: #d97706;
-        border: 1px solid rgba(217, 119, 6, 0.14);
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert__icon svg {
-        width: 20px;
-        height: 20px;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert__title {
-        margin: 0 0 4px;
-        font: 700 14px/1.2 'Poppins', sans-serif;
-        color: #111827;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert__desc {
-        margin: 0;
-        font: 400 12px/1.45 'Poppins', sans-serif;
-        color: #4b5563;
-      }
-
-      .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: -8px;
-        width: 16px;
-        height: 16px;
-        background: #ffffff;
-        border-right: 1px solid rgba(15, 23, 42, 0.12);
-        border-bottom: 1px solid rgba(15, 23, 42, 0.12);
-        transform: translateX(-50%) rotate(45deg);
-      }
-
-      @media (max-width: 768px) {
-        .lp-maintenance-upgrade.scroll-wrapper,
-        .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-upgrade__shell {
-          height: 200vh;
-          min-height: 200vh;
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .lp-maintenance-road-skyline {
-          display: none;
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .road {
-          height: 220px;
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .vehicle {
-          width: clamp(118px, 28vw, 160px);
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .vehicle-group {
-          bottom: 56px;
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .vehicle-alerts {
-          width: min(240px, 64vw);
-          bottom: calc(100% + 12px);
-        }
-
-        .lp-maintenance-upgrade.scroll-wrapper .vehicle-alert {
-          padding: 12px 14px;
-          border-radius: 16px;
-        }
-      }
-    </style>
-
     <div class="lp-maintenance-upgrade__shell">
-      <div class="scene" aria-hidden="true">
+      <div class="scene">
         <div class="bg">
+          <div class="lp-maintenance-bg-mark" aria-hidden="true">
+            <img
+              src="assets/images/qarhami-bg.svg"
+              alt=""
+              class="lp-maintenance-bg-image"
+              width="700"
+              height="350"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div class="lp-maintenance-road-skyline">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -809,97 +566,120 @@
               <article class="vehicle-alert is-active" data-alert-index="0">
                 <div class="vehicle-alert__row">
                   <div class="vehicle-alert__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 6 12 2-6h4"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
                   </div>
                   <div>
-                    <p class="vehicle-alert__title">Oil Change Due</p>
-                    <p class="vehicle-alert__desc">Engine oil service is overdue. Schedule a change to protect performance and reduce wear.</p>
+                    <p class="vehicle-alert__title">Tire Issue Detected</p>
+                    <p class="vehicle-alert__desc">A tire problem needs attention. Report the issue now so service can be scheduled.</p>
                   </div>
                 </div>
+                <button class="vehicle-alert__action" type="button" data-vehicle-alert-action="report">Create Issue</button>
               </article>
               <article class="vehicle-alert" data-alert-index="1">
                 <div class="vehicle-alert__row">
                   <div class="vehicle-alert__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l2-5 3 10 2-5h4"/><path d="M7 5h2M15 5h2"/></svg>
                   </div>
                   <div>
-                    <p class="vehicle-alert__title">Tyre Change Needed</p>
-                    <p class="vehicle-alert__desc">Tyre tread is getting low. Replace tyres soon to improve grip and road safety.</p>
+                    <p class="vehicle-alert__title">Log Completed Service</p>
+                    <p class="vehicle-alert__desc">Tire service is complete. Log the replacement so the maintenance issue can be resolved.</p>
                   </div>
                 </div>
-              </article>
-              <article class="vehicle-alert" data-alert-index="2">
-                <div class="vehicle-alert__row">
-                  <div class="vehicle-alert__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l8-14 8 14"/><path d="M12 9v4"/><circle cx="12" cy="16.5" r=".7" fill="currentColor" stroke="none"/></svg>
-                  </div>
-                  <div>
-                    <p class="vehicle-alert__title">Wiper Service Alert</p>
-                    <p class="vehicle-alert__desc">Wiper blades are worn out. Replace them for clearer visibility during rain.</p>
-                  </div>
-                </div>
-              </article>
-              <article class="vehicle-alert" data-alert-index="3">
-                <div class="vehicle-alert__row">
-                  <div class="vehicle-alert__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M19 10h2v4h-2"/><path d="M7 10v4M11 10v4"/></svg>
-                  </div>
-                  <div>
-                    <p class="vehicle-alert__title">Battery Check Required</p>
-                    <p class="vehicle-alert__desc">Battery health is dropping. Inspect voltage and charging performance before failure.</p>
-                  </div>
-                </div>
+                <button class="vehicle-alert__action vehicle-alert__action--service" type="button" data-vehicle-alert-action="service">Resolve Issue</button>
               </article>
             </div>
             <img class="vehicle" src="assets/images/getImage.webp" alt="Vehicle moving across road while scrolling">
           </div>
         </div>
+        <div class="lp-maintenance-modal" id="maintenanceIssueModal" role="dialog" aria-modal="true" aria-labelledby="maintenanceIssueTitle" aria-hidden="true">
+          <div class="lp-maintenance-modal__backdrop"></div>
+          <div class="lp-maintenance-modal__panel" tabindex="-1">
+            <button class="lp-maintenance-modal__close" type="button" aria-label="Close report issue popup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 9l-6 6M9 9l6 6"/>
+                <circle cx="12" cy="12" r="9"/>
+              </svg>
+            </button>
+            <h3 class="lp-maintenance-modal__title" id="maintenanceIssueTitle" data-default-title="Report an Issue" data-detail-title="Report Tire Issue">Report an Issue</h3>
+            <div class="lp-maintenance-modal__view lp-maintenance-modal__view--issues is-active" data-maintenance-view="issues">
+              <div class="lp-maintenance-modal__grid">
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/oil-change.png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Oil Change Due</p>
+                </article>
+                <button class="lp-maintenance-issue-card lp-maintenance-issue-card--action is-featured" type="button" data-maintenance-open-detail>
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/issue.png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Tire Issue</p>
+                </button>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change.png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Wiper Blades Worn</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(1).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Battery Problem</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(2).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Brake Issue/Concern</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(3).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Washer Fluid Low</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(4).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Wheel Alignment Needed</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(5).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Coolant Low / Overheating</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/wiper-change%20(6).png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Transmission Problem</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/engine-air-filter.svg" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Engine Air Filter Due</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/cabin-air-filter-due.svg" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Cabin Air Filter Due</p>
+                </article>
+                <article class="lp-maintenance-issue-card is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/check-engine-light.svg" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Check Engine Light On</p>
+                </article>
+                <article class="lp-maintenance-issue-card lp-maintenance-issue-card--wide is-muted" aria-hidden="true">
+                  <span class="lp-maintenance-issue-card__icon" aria-hidden="true"><img src="assets/images/VehicleMaintenance/Frame%20103.png" alt="" class="lp-maintenance-issue-card__icon-image" loading="lazy" decoding="async"></span>
+                  <p>Other Problem/Concern</p>
+                </article>
+              </div>
+            </div>
+            <div class="lp-maintenance-modal__view lp-maintenance-modal__view--detail" data-maintenance-view="detail" aria-hidden="true">
+              <div class="lp-maintenance-modal__detail-frame">
+                <img
+                  src="assets/images/VehicleMaintenance/Tire Issue.png"
+                  alt="Tire issue report interface"
+                  class="lp-maintenance-modal__detail-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <button class="lp-maintenance-modal__report-button" type="button" data-maintenance-report>
+                  <span aria-hidden="true">✓</span>
+                  Report
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lp-maintenance-toast" id="maintenanceToast" aria-live="polite" aria-atomic="true">Tire issue created successfully.</div>
       </div>
     </div>
-
-    <script>
-      (function() {
-        const initMaintenanceUpgrade = () => {
-          const wrapper = document.querySelector('.scroll-wrapper');
-          const vehicleGroup = document.querySelector('.vehicle-group');
-          const alerts = Array.from(document.querySelectorAll('.vehicle-alert'));
-          if (!wrapper || !vehicleGroup || !alerts.length) return;
-
-          const updateVehicle = () => {
-            const wrapperTop = wrapper.getBoundingClientRect().top + window.scrollY;
-            const scrollRange = Math.max(wrapper.offsetHeight - window.innerHeight, 1);
-            const scrolled = window.scrollY - wrapperTop;
-            const progress = Math.min(Math.max(scrolled / scrollRange, 0), 1);
-
-            const startX = -200;
-            const endX = window.innerWidth + 100;
-            const currentX = startX + (endX - startX) * progress;
-            const phaseCount = alerts.length;
-            const phaseSize = 1 / phaseCount;
-            const activePhase = Math.min(Math.floor(progress / phaseSize), phaseCount - 1);
-            const phaseProgress = (progress - (activePhase * phaseSize)) / phaseSize;
-            const showAlert = progress > 0.04 && progress < 0.96 && phaseProgress >= 0.18 && phaseProgress <= 0.72;
-
-            vehicleGroup.style.transform = `translateX(${currentX}px)`;
-            alerts.forEach((alert, index) => {
-              alert.classList.toggle('is-active', showAlert && index === activePhase);
-            });
-          };
-
-          updateVehicle();
-          window.addEventListener('scroll', updateVehicle, { passive: true });
-          window.addEventListener('resize', updateVehicle);
-        };
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initMaintenanceUpgrade, { once: true });
-        } else {
-          initMaintenanceUpgrade();
-        }
-      })();
-    </script>
   </section>
 
+  <!-- ==================== INSTALLATION SUPPORT SECTION ==================== -->
   <section class="lp-merge-panels" aria-label="Installation and support panels">
     <div class="lp-merge-panels__track" id="mergePanelsTrack">
       <div class="lp-merge-panels__sticky">
@@ -916,7 +696,7 @@
                   View Installation Guide
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="contact.html" class="lp-install-btn lp-install-btn-solid">
+                <a href="#" class="lp-install-btn lp-install-btn-solid">
                   Login as Installer
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -937,7 +717,7 @@
                   Whether you're managing a single vehicle or an entire rental fleet, you can rely
                   on real human support whenever you need it.
                 </p>
-                <a href="contact.html" class="lp-support-cta">
+                <a href="#" class="lp-support-cta">
                   Get in touch
                   <span aria-hidden="true">→</span>
                 </a>
@@ -957,6 +737,7 @@
     </div>
   </section>
 
+  <!-- ==================== HOW IT WORKS SECTION ==================== -->
   <section class="lp-how-it-works" id="how-it-works" aria-labelledby="how-title">
     <div class="container">
       <div class="lp-how-header">
@@ -1046,6 +827,7 @@
     </div>
   </section>
 
+  <!-- ==================== FAQ SECTION ==================== -->
   <section class="lp-faq" id="faq" aria-labelledby="faq-title">
     <div class="lp-faq-container">
       <!-- Left -->
@@ -1057,7 +839,7 @@
           suite, empowers car rental companies and car sharing hosts to effortlessly
           control, track and secure their fleets from anywhere in the world.
         </p>
-        <a href="contact.html" class="lp-btn-primary reveal-up" style="display:inline-flex;width:auto;">
+        <a href="#" class="lp-btn-primary reveal-up lp-contact-cta">
           Contact Us
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -1117,6 +899,7 @@
     </div>
   </section>
 
+  <!-- ==================== CONTACT SECTION ==================== -->
   <section class="lp-contact" id="contact-us" aria-labelledby="contact-title">
     <div class="lp-contact-container">
       <div class="lp-contact-left">
@@ -1146,6 +929,7 @@
     </div>
   </section>
 
+  <!-- ==================== FOUNDER SECTION ==================== -->
   <section class="lp-founder" id="about" aria-labelledby="founder-title">
     <div class="lp-founder-container">
       <div class="lp-founder-content">
@@ -1156,7 +940,7 @@
         <p class="lp-founder-quote reveal-up">
           "We built Qarhami out of necessity - not just our own, but everyone's. Owning and renting your assets shouldn't be scary, but subpar software, and half-baked hardware makes managing a car rental business, risky and boring. Leveraging 10 years of experience in the vehicle tracking and logistics industry, we used next-gen tech to solve next-gen problems."
         </p>
-        <a href="contact.html" class="lp-founder-cta reveal-up">
+        <a href="#" class="lp-founder-cta reveal-up">
           Visit Turo Profile
           <span aria-hidden="true">&#8594;</span>
         </a>
@@ -1172,6 +956,7 @@
     </div>
   </section>
 
+  <!-- ==================== TESTIMONIALS SECTION ==================== -->
   <section class="lp-testimonials" id="testimonials" aria-labelledby="testi-title">
     <div class="lp-testimonials-shell reveal-up">
       <div class="lp-testimonials-header">
@@ -1301,7 +1086,7 @@
               </svg>
             </button>
           </div>
-          <a href="contact.html" class="lp-testimonials-cta">
+          <a href="#" class="lp-testimonials-cta">
             See Qarhami In Action
             <span aria-hidden="true">→</span>
           </a>
@@ -1310,6 +1095,7 @@
     </div>
   </section>
 
+  <!-- ==================== UPDATES MAP SECTION ==================== -->
   <section class="lp-map-section" id="map-section" aria-labelledby="map-title">
     <div class="container">
       <div class="lp-map-header">
@@ -1320,9 +1106,7 @@
     </div>
   </section>
 
-  <!-- ================================================================
-       FOOTER
-       ================================================================ -->
+  <!-- ==================== FOOTER SECTION ==================== -->
   <footer class="lp-simple-footer" role="contentinfo">
     <div class="lp-footer-inner">
       <div class="lp-footer-top">
@@ -1348,8 +1132,8 @@
         </div>
         <div class="lp-footer-col reveal-up">
           <ul class="lp-footer-links">
-            <li><a href="pricing.html">Products</a></li>
-            <li><a href="services.html">Shop</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Shop</a></li>
             <li><a href="#features">Latest Feature</a></li>
           </ul>
         </div>
@@ -1385,278 +1169,12 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js" defer></script>
-  <script src="js/theme.js" defer></script>
   <script src="js/navbar.js" defer></script>
   <script src="js/map.js" defer></script>
   <script src="js/qore-features.js" defer></script>
   <script src="js/integration-story.js" defer></script>
   <script src="js/slider.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script>
-    // FAQ Accordion
-    document.addEventListener('DOMContentLoaded', function() {
-      const mergeTrack = document.getElementById('mergePanelsTrack');
-      const mergeInstall = document.getElementById('mergePanelInstall');
-      const mergeSupport = document.getElementById('mergePanelSupport');
-
-      if (mergeTrack && mergeInstall && mergeSupport) {
-        const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-        const mergePanels = [mergeInstall, mergeSupport];
-        let activeMergeIndex = -2;
-
-        const setMergeState = (activeIndex) => {
-          if (activeMergeIndex === activeIndex) return;
-          activeMergeIndex = activeIndex;
-
-          mergePanels.forEach((panel, index) => {
-            panel.classList.toggle('is-active', index === activeIndex);
-            panel.classList.toggle('is-past', activeIndex !== -1 && index < activeIndex);
-          });
-        };
-
-        const setPanelOffset = (panel, progress) => {
-          const travel = 112 - (clamp(progress, 0, 1) * 112);
-          panel.style.setProperty('--merge-panel-y', `${travel}%`);
-        };
-
-        const renderMergePanels = () => {
-          const sectionTop = mergeTrack.getBoundingClientRect().top + window.scrollY;
-          const sectionHeight = mergeTrack.offsetHeight;
-          const scrollDistance = Math.max(sectionHeight - window.innerHeight, 1);
-          const current = clamp(window.scrollY - sectionTop, 0, scrollDistance);
-          const progress = clamp(current / scrollDistance, 0, 1);
-          const installProgress = clamp(progress / 0.5, 0, 1);
-          const supportProgress = clamp((progress - 0.5) / 0.5, 0, 1);
-
-          setPanelOffset(mergeInstall, installProgress);
-          setPanelOffset(mergeSupport, supportProgress);
-
-          if (supportProgress > 0) {
-            setMergeState(1);
-          } else if (installProgress > 0) {
-            setMergeState(0);
-          } else {
-            setMergeState(-1);
-          }
-        };
-
-        const scheduleMergePanels = () => window.requestAnimationFrame(renderMergePanels);
-
-        renderMergePanels();
-        window.addEventListener('scroll', scheduleMergePanels, { passive: true });
-        window.addEventListener('resize', scheduleMergePanels);
-      }
-
-      document.querySelectorAll('.lp-faq-question').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          const item = this.closest('.lp-faq-item');
-          const isOpen = item.classList.contains('open');
-          // Close all
-          document.querySelectorAll('.lp-faq-item').forEach(function(i) {
-            i.classList.remove('open');
-            i.querySelector('.lp-faq-question').setAttribute('aria-expanded', 'false');
-          });
-          // Open clicked (unless it was already open)
-          if (!isOpen) {
-            item.classList.add('open');
-            this.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
-      // Scroll-to-top button
-      const scrollBtn = document.getElementById('scrollTop');
-      if (scrollBtn) {
-        window.addEventListener('scroll', function() {
-          scrollBtn.classList.toggle('visible', window.scrollY > 400);
-        });
-        scrollBtn.addEventListener('click', function() {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-      // Footer year
-      const yr = document.getElementById('footer-year');
-      if (yr) yr.textContent = new Date().getFullYear();
-      // AOS
-      if (typeof AOS !== 'undefined') AOS.init({ once: true, duration: 700, offset: 80 });
-
-      // Hero dashboard marker animation: 2 markers move while 2 pause, then swap.
-      const dashboardMarkers = [
-        document.querySelector('.lp-tablet-map-marker-1'),
-        document.querySelector('.lp-tablet-map-marker-2'),
-        document.querySelector('.lp-tablet-map-marker-3'),
-        document.querySelector('.lp-tablet-map-marker-4')
-      ].filter(Boolean);
-
-      if (dashboardMarkers.length === 4) {
-        const blueMarker = 'assets/icons/sub-marker-2.png';
-        const greenMarker = 'assets/icons/sub-marker-3.png';
-        const pairSwitchMs = 6500;
-        const segmentMs = 3200;
-        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-        const markerTracks = [
-          [[26, 58], [38, 50], [50, 38], [42, 46]],
-          [[79, 72], [72, 64], [63, 57], [70, 66]],
-          [[77, 24], [68, 30], [60, 38], [69, 31]],
-          [[46, 48], [55, 42], [64, 50], [54, 56]]
-        ];
-
-        const markersState = dashboardMarkers
-          .map((el, idx) => ({
-            el,
-            pinEl: el.querySelector('.lp-tablet-marker-pin'),
-            track: markerTracks[idx],
-            pointIndex: 0,
-            progress: 0,
-            moving: idx < 2
-          }))
-          .filter((state) => state.pinEl);
-
-        const setMarkerPosition = (state, x, y) => {
-          const isMobileViewport = window.innerWidth <= 768;
-          const clampedX = clamp(x, isMobileViewport ? 18 : 16, isMobileViewport ? 82 : 84);
-          const clampedY = clamp(y, isMobileViewport ? 22 : 24, isMobileViewport ? 60 : 54);
-
-          state.el.style.left = clampedX + '%';
-          state.el.style.top = clampedY + '%';
-        };
-
-        const updateMarkerStateStyle = (state) => {
-          state.pinEl.src = state.moving ? greenMarker : blueMarker;
-          state.el.classList.toggle('is-moving', state.moving);
-        };
-
-        markersState.forEach((state) => {
-          setMarkerPosition(state, state.track[0][0], state.track[0][1]);
-          updateMarkerStateStyle(state);
-        });
-
-        let activePair = 0;
-        setInterval(function() {
-          activePair = activePair === 0 ? 1 : 0;
-          markersState.forEach((state, idx) => {
-            state.moving = activePair === 0 ? idx < 2 : idx >= 2;
-            updateMarkerStateStyle(state);
-          });
-        }, pairSwitchMs);
-
-        let lastTs = performance.now();
-        const animateMarkers = (ts) => {
-          const dt = ts - lastTs;
-          lastTs = ts;
-
-          markersState.forEach((state) => {
-            if (!state.moving) return;
-
-            state.progress += dt / segmentMs;
-            if (state.progress >= 1) {
-              state.progress -= 1;
-              state.pointIndex = (state.pointIndex + 1) % state.track.length;
-            }
-
-            const current = state.track[state.pointIndex];
-            const next = state.track[(state.pointIndex + 1) % state.track.length];
-            const x = current[0] + (next[0] - current[0]) * state.progress;
-            const y = current[1] + (next[1] - current[1]) * state.progress;
-            setMarkerPosition(state, x, y);
-          });
-
-          requestAnimationFrame(animateMarkers);
-        };
-
-        requestAnimationFrame(animateMarkers);
-      }
-
-      // Mobile mockup marker animation: one moving vehicle inside mobile map area.
-      const mobileMarker = document.querySelector('.lp-mobile-map-marker-1');
-      if (mobileMarker) {
-        const mobileBlueMarker = 'assets/icons/sub-marker-2.png';
-        const mobileGreenMarker = 'assets/icons/sub-marker-3.png';
-        const mobileClamp = (value, min, max) => Math.max(min, Math.min(max, value));
-        const mobileTrack = [[38, 34], [52, 28], [66, 40], [58, 56], [42, 48]];
-        const mobileState = {
-          el: mobileMarker,
-          pinEl: mobileMarker.querySelector('.lp-mobile-marker-pin'),
-          pointIndex: 0,
-          progress: 0,
-          moving: true,
-          phaseElapsed: 0
-        };
-        const mobileSegmentMs = 3600;
-        const mobileMoveMs = 5200;
-        const mobilePauseMs = 2200;
-
-        const setMobileMarkerPosition = (x, y) => {
-          const isMobileViewport = window.innerWidth <= 768;
-          mobileState.el.style.left = mobileClamp(x, isMobileViewport ? 18 : 24, isMobileViewport ? 82 : 76) + '%';
-          mobileState.el.style.top = mobileClamp(y, isMobileViewport ? 18 : 26, isMobileViewport ? 68 : 54) + '%';
-        };
-
-        const updateMobileMarkerState = () => {
-          mobileState.el.classList.toggle('is-moving', mobileState.moving);
-          if (mobileState.pinEl) {
-            mobileState.pinEl.src = mobileState.moving ? mobileGreenMarker : mobileBlueMarker;
-          }
-        };
-
-        setMobileMarkerPosition(mobileTrack[0][0], mobileTrack[0][1]);
-        updateMobileMarkerState();
-
-        let mobileLastTs = performance.now();
-        const animateMobileMarker = (ts) => {
-          const dt = ts - mobileLastTs;
-          mobileLastTs = ts;
-
-          mobileState.phaseElapsed += dt;
-
-          if (mobileState.moving) {
-            mobileState.progress += dt / mobileSegmentMs;
-            if (mobileState.progress >= 1) {
-              mobileState.progress -= 1;
-              mobileState.pointIndex = (mobileState.pointIndex + 1) % mobileTrack.length;
-            }
-
-            const current = mobileTrack[mobileState.pointIndex];
-            const next = mobileTrack[(mobileState.pointIndex + 1) % mobileTrack.length];
-            const x = current[0] + (next[0] - current[0]) * mobileState.progress;
-            const y = current[1] + (next[1] - current[1]) * mobileState.progress;
-
-            setMobileMarkerPosition(x, y);
-
-            if (mobileState.phaseElapsed >= mobileMoveMs) {
-              mobileState.moving = false;
-              mobileState.phaseElapsed = 0;
-              updateMobileMarkerState();
-            }
-          } else if (mobileState.phaseElapsed >= mobilePauseMs) {
-            mobileState.moving = true;
-            mobileState.phaseElapsed = 0;
-            updateMobileMarkerState();
-          }
-
-          requestAnimationFrame(animateMobileMarker);
-        };
-
-        requestAnimationFrame(animateMobileMarker);
-      }
-
-      // "More" dropdown toggle (keyboard + click accessible)
-      const moreItem = document.querySelector('.nav-item-more');
-      const moreBtn  = moreItem && moreItem.querySelector('.nav-more-btn');
-      if (moreBtn) {
-        moreBtn.addEventListener('click', function() {
-          const open = moreItem.classList.toggle('open');
-          moreBtn.setAttribute('aria-expanded', open);
-        });
-        document.addEventListener('click', function(e) {
-          if (!moreItem.contains(e.target)) {
-            moreItem.classList.remove('open');
-            moreBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-    });
-  </script>
 
 </body>
 </html>

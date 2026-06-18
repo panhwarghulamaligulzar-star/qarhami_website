@@ -147,13 +147,7 @@
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    function setPhoneProgress(progress) {
-      const clamped = Math.max(0, Math.min(1, progress));
-      const yPercent = -10 + (clamped * 18);
-      gsap.set(phoneWrap, { yPercent: yPercent, force3D: true });
-    }
-
-    setPhoneProgress(0);
+    gsap.set(phoneWrap, { yPercent: 0, y: 0, force3D: true });
     if (bgMarkGraphic) {
       gsap.set(bgMarkGraphic, { rotation: 0, transformOrigin: '50% 50%' });
     }
@@ -169,16 +163,15 @@
         end: function () {
           return '+=' + Math.max(window.innerHeight * (STEPS.length * 0.92), 3600);
         },
-        pin: panel,
+        pin: section,
         scrub: 1,
-        anticipatePin: 1,
+        anticipatePin: 0,
         invalidateOnRefresh: true,
         onUpdate: function (self) {
           const activeIndex = Math.min(
             STEPS.length - 1,
             Math.max(0, Math.floor(self.progress * STEPS.length))
           );
-          setPhoneProgress(self.progress);
           setStepState(cards, dots, shots, activeIndex);
         }
       }

@@ -1,561 +1,733 @@
 /**
- * Qore feature stage interactions and shared mobile mockup transition.
- * Reuses the hero mobile mockup by docking it into the Qore section on scroll.
+ * Qore feature stage interactions and shared mobile mockup transfer.
  */
 (function () {
   'use strict';
 
   const ACTIONS = ['lock', 'unlock', 'kill', 'enable', 'honk'];
-  const ACTION_ICON_ANCHORS = {
-    lock: { x: 0.173, y: 0.728 },
-    unlock: { x: 0.348, y: 0.728 },
-    kill: { x: 0.523, y: 0.728 },
-    enable: { x: 0.697, y: 0.728 },
-    honk: { x: 0.872, y: 0.728 },
+  const ACTION_LABELS = {
+    lock: 'Lock Vehicle • Full Security',
+    unlock: 'Unlock Vehicle • Guest Access',
+    kill: 'Kill Engine • Theft Prevention',
+    enable: 'Enable Engine • Trip Ready',
+    honk: 'Horn Alert • Quick Locate',
+  };
+  const CONNECTOR_REVEAL_DELAYS = {
+    lock: 0,
+    unlock: 120,
+    kill: 120,
+    enable: 240,
+    honk: 360,
   };
 
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function lerp(start, end, progress) {
+    return start + ((end - start) * progress);
+  }
+
+  function debounce(fn, delay) {
+    let timer = null;
+    return function () {
+      const args = arguments;
+      const context = this;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        fn.apply(context, args);
+      }, delay);
+    };
+  }
+
+  function getPageTop(element) {
+    return element.getBoundingClientRect().top + window.scrollY;
+  }
+
+  function splitWords(element, modifierClass) {
+    if (!element) return;
+
+    const rawText = element.dataset.rawText || element.textContent.trim().replace(/\s+/g, ' ');
+    element.dataset.rawText = rawText;
+    element.classList.remove('is-visible');
+    element.textContent = '';
+
+    rawText.split(' ').forEach(function (word, index, words) {
+      const span = document.createElement('span');
+      span.className = 'lp-anim-word ' + modifierClass;
+      span.style.setProperty('--word-index', index);
+      span.textContent = word;
+      element.appendChild(span);
+
+      if (index < words.length - 1) {
+        element.appendChild(document.createTextNode(' '));
+      }
+    });
+  }
+
+  function revealWords(element) {
+    if (!element) return;
+    window.requestAnimationFrame(function () {
+      element.classList.add('is-visible');
+    });
+  }
+
+  function initHeroIntro(prefersReducedMotion) {
+    const heroTitle = document.querySelector('.lp-hero h1');
+    const heroDesc = document.querySelector('.lp-hero-desc');
+    const heroActions = document.querySelector('.lp-hero-actions');
+    const heroSub = document.querySelector('.lp-hero-sub');
+    const heroButton = document.querySelector('.lp-btn-primary');
+
+    if (!heroTitle) return;
+
+    splitWords(heroTitle, 'lp-anim-word--hero');
+
+    if (prefersReducedMotion) {
+      heroTitle.classList.add('is-visible');
+      if (heroDesc) heroDesc.classList.add('is-visible');
+      if (heroActions) heroActions.classList.add('is-visible');
+      if (heroSub) heroSub.classList.add('is-visible');
+      return;
+    }
+
+    const wordCount = heroTitle.querySelectorAll('.lp-anim-word').length;
+    const heroDelay = (wordCount * 80) + 400;
+
+    revealWords(heroTitle);
+
+    window.setTimeout(function () {
+      if (heroDesc) heroDesc.classList.add('is-visible');
+      if (heroActions) heroActions.classList.add('is-visible');
+      if (heroSub) heroSub.classList.add('is-visible');
+      if (heroButton) heroButton.classList.add('is-pulsing');
+    }, heroDelay);
+  }
+
   function initQoreStage() {
-    const section = document.querySelector('[data-qore-stage]');
-    const dock = section ? section.querySelector('[data-qore-dock]') : null;
-    const connectorSvg = section ? section.querySelector('.lp-qore-connectors-svg') : null;
+    const heroSection = document.querySelector('.lp-hero');
+    const sectionShell = document.querySelector('.lp-one-device');
+    const stage = document.querySelector('[data-qore-stage]');
+    const dock = stage ? stage.querySelector('[data-qore-dock]') : null;
+    const connectorWrap = stage ? stage.querySelector('.lp-qore-connectors') : null;
+    const connectorSvg = stage ? stage.querySelector('.lp-qore-connectors-svg') : null;
     const sharedMobile = document.querySelector('[data-qore-shared-mobile]');
     const kickerEl = document.querySelector('[data-qore-kicker]');
     const titleEl = document.querySelector('[data-qore-title]');
     const copyEl = document.querySelector('[data-qore-copy]');
+    const popups = Array.from(stage ? stage.querySelectorAll('.lp-qore-popup[data-feature]') : []);
+    const connectors = Array.from(stage ? stage.querySelectorAll('.lp-qore-connector[data-connector]') : []);
+    const buttons = Array.from(sharedMobile ? sharedMobile.querySelectorAll('.lp-qore-action-btn[data-action]') : []);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!section || !dock || !connectorSvg || !sharedMobile) return;
+    initHeroIntro(prefersReducedMotion);
+
+    if (!heroSection || !sectionShell || !stage || !dock || !connectorWrap || !connectorSvg || !sharedMobile || !kickerEl || !titleEl || !copyEl) return;
+    if (!popups.length || !connectors.length || !buttons.length) return;
 
     const heroHost = sharedMobile.parentElement;
-    if (!section) return;
+    const placeholder = document.createElement('div');
+    placeholder.className = 'lp-qore-travel-placeholder';
+    heroHost.appendChild(placeholder);
 
-    const buttons = Array.from(sharedMobile.querySelectorAll('.lp-qore-action-btn[data-action]'));
-    const popups = Array.from(section.querySelectorAll('.lp-qore-popup[data-feature]'));
-    const connectors = Array.from(section.querySelectorAll('.lp-qore-connector[data-connector]'));
-    if (!buttons.length || !popups.length || !connectors.length) return;
-
-    const popupByAction = new Map(popups.map((popup) => [popup.dataset.feature, popup]));
-    const connectorByAction = new Map(connectors.map((line) => [line.dataset.connector, line]));
-    const isMobileStage = () => window.innerWidth <= 768;
-
-    const connectorLanes = {
-      lock: 26,
-      unlock: 54,
-      kill: 26,
-      enable: 54,
-      honk: 82,
+    const popupByAction = new Map(popups.map(function (popup) {
+      return [popup.dataset.feature, popup];
+    }));
+    const connectorByAction = new Map(connectors.map(function (connector) {
+      return [connector.dataset.connector, connector];
+    }));
+    const transferState = {
+      startRect: null,
+      endRect: null,
+      startWidth: 0,
+      startHeight: 0,
+      startPageLeft: 0,
+      startPageTop: 0,
+      endPageLeft: 0,
+      endPageTop: 0,
+      endScale: 1,
+      heroTop: 0,
+      sectionTop: 1,
+      travelStart: 0,
+      travelEnd: 1,
+      rafPending: false,
+      mode: 'hero',
     };
 
-    function getCenter(rect) {
-      return {
-        x: rect.left + rect.width / 2,
-        y: rect.top + rect.height / 2,
+    let currentAction = 'unlock';
+    let revealTimers = [];
+    let connectorWrapHideTimer = null;
+    let hasPlayedReveal = false;
+    let isSectionVisible = false;
+
+    const connectorLengthByAction = new Map();
+    const connectorAnimationByAction = new Map();
+
+    function cloneRectInHost(host, inQore) {
+      const clone = sharedMobile.cloneNode(true);
+      clone.removeAttribute('data-qore-shared-mobile');
+      clone.style.visibility = 'hidden';
+      clone.style.pointerEvents = 'none';
+      clone.classList.toggle('is-in-qore', inQore);
+      clone.classList.toggle('is-in-hero', !inQore);
+      clone.style.width = transferState.startWidth ? transferState.startWidth + 'px' : '';
+      host.appendChild(clone);
+      const rect = clone.getBoundingClientRect();
+      clone.remove();
+      return rect;
+    }
+
+    function setPlaceholderActive(active) {
+      placeholder.style.display = active ? 'block' : 'none';
+    }
+
+    function syncPlaceholderMetrics() {
+      const computed = window.getComputedStyle(sharedMobile);
+      placeholder.style.left = computed.left;
+      placeholder.style.bottom = computed.bottom;
+      placeholder.style.width = transferState.startWidth + 'px';
+      placeholder.style.height = transferState.startHeight + 'px';
+      placeholder.style.borderRadius = computed.borderRadius;
+    }
+
+    function clearTravelStyles() {
+      sharedMobile.classList.remove('is-scroll-traveling');
+      sharedMobile.style.removeProperty('position');
+      sharedMobile.style.removeProperty('left');
+      sharedMobile.style.removeProperty('top');
+      sharedMobile.style.removeProperty('transform');
+      sharedMobile.style.removeProperty('width');
+      sharedMobile.style.removeProperty('margin');
+      sharedMobile.style.removeProperty('z-index');
+      sharedMobile.style.removeProperty('pointer-events');
+      sharedMobile.style.removeProperty('transform-origin');
+      sharedMobile.style.removeProperty('will-change');
+    }
+
+    function setDockLayout() {
+      dock.style.position = 'absolute';
+      dock.style.left = '50%';
+      dock.style.top = '50%';
+      dock.style.transform = 'translate(-50%, -50%)';
+      dock.style.width = transferState.startWidth + 'px';
+      dock.style.height = transferState.startHeight + 'px';
+      dock.style.maxWidth = 'none';
+      dock.style.margin = '0';
+      dock.style.pointerEvents = 'auto';
+      dock.style.setProperty('--qore-mockup-width', transferState.startWidth + 'px');
+    }
+
+    function clearRevealTimers() {
+      revealTimers.forEach(function (timer) {
+        window.clearTimeout(timer);
+      });
+      revealTimers = [];
+
+      if (connectorWrapHideTimer) {
+        window.clearTimeout(connectorWrapHideTimer);
+        connectorWrapHideTimer = null;
+      }
+    }
+
+    function cancelConnectorAnimation(action) {
+      const animation = connectorAnimationByAction.get(action);
+      if (animation) {
+        animation.cancel();
+        connectorAnimationByAction.delete(action);
+      }
+    }
+
+    function setConnectorHidden(action) {
+      const connector = connectorByAction.get(action);
+      const length = connectorLengthByAction.get(action);
+
+      if (!connector || !length) return;
+
+      connector.classList.remove('is-revealed');
+      connector.style.setProperty('--connector-offset', length.toFixed(2));
+      connector.style.strokeDasharray = length.toFixed(2) + ' ' + length.toFixed(2);
+      connector.style.strokeDashoffset = length.toFixed(2);
+      connector.style.opacity = '0';
+    }
+
+    function setConnectorVisible(action) {
+      const connector = connectorByAction.get(action);
+
+      if (!connector) return;
+
+      connector.classList.add('is-revealed');
+      connector.style.strokeDasharray = '6 4';
+      connector.style.strokeDashoffset = '0';
+      connector.style.opacity = '1';
+    }
+
+    function animateConnectorIn(action, delay) {
+      const connector = connectorByAction.get(action);
+      const length = connectorLengthByAction.get(action);
+
+      if (!connector || !length) return;
+
+      cancelConnectorAnimation(action);
+      setConnectorHidden(action);
+
+      const animation = connector.animate([
+        { strokeDashoffset: length, opacity: 0 },
+        { strokeDashoffset: 0, opacity: 1 }
+      ], {
+        duration: 600,
+        delay: delay,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+
+      connectorAnimationByAction.set(action, animation);
+      animation.onfinish = function () {
+        connectorAnimationByAction.delete(action);
+        setConnectorVisible(action);
+      };
+      animation.oncancel = function () {
+        connectorAnimationByAction.delete(action);
       };
     }
 
-    let currentAction = 'lock';
+    function animateConnectorOut(action, duration) {
+      const connector = connectorByAction.get(action);
+      const length = connectorLengthByAction.get(action);
 
-    function layoutConnectors() {
-      if (sharedMobile.parentElement !== dock) return;
+      if (!connector || !length) return;
 
-      const stageRect = section.getBoundingClientRect();
-      const phoneRect = sharedMobile.getBoundingClientRect();
-      const imageEl = sharedMobile.querySelector('.lp-mobile-dashboard-img');
-      const isDesktop = window.innerWidth > 1024;
+      cancelConnectorAnimation(action);
+      connector.classList.remove('is-revealed');
+      connector.style.strokeDasharray = length.toFixed(2) + ' ' + length.toFixed(2);
+      connector.style.strokeDashoffset = '0';
+      connector.style.opacity = '1';
 
-      if (!imageEl) return;
+      const animation = connector.animate([
+        { strokeDashoffset: 0, opacity: 1 },
+        { strokeDashoffset: length, opacity: 0 }
+      ], {
+        duration: duration,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
 
-      connectorSvg.setAttribute('viewBox', '0 0 ' + stageRect.width + ' ' + stageRect.height);
+      connectorAnimationByAction.set(action, animation);
+      animation.onfinish = function () {
+        connectorAnimationByAction.delete(action);
+        setConnectorHidden(action);
+      };
+      animation.oncancel = function () {
+        connectorAnimationByAction.delete(action);
+      };
+    }
 
-      ACTIONS.forEach((action) => {
-        const popup = popupByAction.get(action);
-        const connector = connectorByAction.get(action);
-        const anchor = ACTION_ICON_ANCHORS[action];
+    function resetSectionRevealState(options) {
+      const settings = options || {};
+      const animateHide = Boolean(settings.animateHide);
 
-        if (!popup || !connector || !anchor) return;
+      clearRevealTimers();
+      kickerEl.classList.remove('is-visible');
+      kickerEl.classList.remove('is-revealed');
+      titleEl.classList.remove('is-visible');
+      titleEl.classList.remove('is-revealed');
+      copyEl.classList.remove('is-revealed');
+      hasPlayedReveal = false;
 
-        const imageRect = imageEl.getBoundingClientRect();
-        const popupRect = popup.getBoundingClientRect();
-        const popupCenter = getCenter(popupRect);
-        const goesLeft = popup.classList.contains('left');
-        const dir = goesLeft ? -1 : 1;
-        const start = {
-          x: goesLeft ? popupRect.right - stageRect.left : popupRect.left - stageRect.left,
-          y: popupCenter.y - stageRect.top,
-        };
-        const end = {
-          x: imageRect.left + imageRect.width * anchor.x - stageRect.left,
-          y: imageRect.top + imageRect.height * anchor.y - stageRect.top,
-        };
-        const verticalDelta = end.y - start.y;
-        const exitSpread = connectorLanes[action] || 36;
-        const cp1 = {
-          x: start.x - dir * 40,
-          y: start.y,
-        };
-        const cp2 = {
-          x: goesLeft
-            ? phoneRect.left - stageRect.left - exitSpread
-            : phoneRect.right - stageRect.left + exitSpread,
-          y: end.y - 18,
-        };
-        const phoneEntryX = cp2.x;
-        const midCurveY = start.y + verticalDelta * 0.5;
-        const pathData = [
-          'M', start.x.toFixed(2), start.y.toFixed(2),
-          'C',
-          cp1.x.toFixed(2), cp1.y.toFixed(2),
-          phoneEntryX.toFixed(2), midCurveY.toFixed(2),
-          phoneEntryX.toFixed(2), midCurveY.toFixed(2),
-          'C',
-          phoneEntryX.toFixed(2), (end.y - 28).toFixed(2),
-          cp2.x.toFixed(2), cp2.y.toFixed(2),
-          end.x.toFixed(2), end.y.toFixed(2)
-        ].join(' ');
+      popups.forEach(function (popup) {
+        popup.classList.remove('is-revealed');
+      });
 
-        connector.setAttribute('d', pathData);
-        if (connector.dataset.revealed === 'true') {
-          connector.style.opacity = isDesktop ? (action === currentAction ? '1' : '0.72') : '0.6';
-          connector.style.visibility = 'visible';
+      if (animateHide) {
+        connectorWrap.classList.add('is-revealed');
+      } else {
+        connectorWrap.classList.remove('is-revealed');
+      }
+
+      ACTIONS.forEach(function (action) {
+        if (animateHide) {
+          animateConnectorOut(action, 200);
         } else {
-          connector.style.opacity = '0';
-          connector.style.visibility = 'hidden';
+          cancelConnectorAnimation(action);
+          setConnectorHidden(action);
         }
       });
+
+      if (animateHide) {
+        connectorWrapHideTimer = window.setTimeout(function () {
+          connectorWrap.classList.remove('is-revealed');
+          connectorWrapHideTimer = null;
+        }, 200);
+      }
     }
 
-    function setMockupHost(nextHost, inQore) {
-      if (!nextHost || sharedMobile.parentElement === nextHost) return;
-      nextHost.appendChild(sharedMobile);
-      sharedMobile.classList.toggle('is-in-qore', inQore);
-      sharedMobile.classList.toggle('is-in-hero', !inQore);
-      window.requestAnimationFrame(layoutConnectors);
+    function setTitleText(text) {
+      titleEl.dataset.rawText = text;
+      splitWords(titleEl, 'lp-anim-word--section');
     }
 
-    function transferMockup(nextHost, inQore, gsap) {
-      if (isMobileStage()) {
-        setMockupHost(nextHost, inQore);
-        return;
-      }
-
-      if (!nextHost || sharedMobile.parentElement === nextHost) return;
-
-      const fromRect = sharedMobile.getBoundingClientRect();
-      const hasSize = fromRect.width > 0 && fromRect.height > 0;
-
-      if (!gsap || !hasSize) {
-        setMockupHost(nextHost, inQore);
-        return;
-      }
-
-      const ghost = sharedMobile.cloneNode(true);
-      ghost.removeAttribute('data-qore-shared-mobile');
-      ghost.querySelectorAll('button').forEach((btn) => {
-        btn.disabled = true;
-      });
-
-      setMockupHost(nextHost, inQore);
-      const toRect = sharedMobile.getBoundingClientRect();
-
-      ghost.style.position = 'fixed';
-      ghost.style.left = fromRect.left + 'px';
-      ghost.style.top = fromRect.top + 'px';
-      ghost.style.width = fromRect.width + 'px';
-      ghost.style.height = fromRect.height + 'px';
-      ghost.style.margin = '0';
-      ghost.style.zIndex = '1200';
-      ghost.style.pointerEvents = 'none';
-      sharedMobile.style.visibility = 'hidden';
-      document.body.appendChild(ghost);
-
-      gsap.to(ghost, {
-        left: toRect.left,
-        top: toRect.top,
-        width: toRect.width,
-        height: toRect.height,
-        duration: 0.9,
-        ease: 'power3.inOut',
-        onUpdate: layoutConnectors,
-        onComplete: function () {
-          ghost.remove();
-          sharedMobile.style.visibility = '';
-          layoutConnectors();
-        },
-      });
-    }
-
-    function animateTitleChange(nextText, immediate) {
-      if (!titleEl || titleEl.textContent === nextText) return;
-
-      if (immediate) {
-        titleEl.textContent = nextText;
-        return;
-      }
-
-      if (typeof window.gsap === 'undefined') {
-        titleEl.textContent = nextText;
-        return;
-      }
-
-      const gsap = window.gsap;
-      gsap.killTweensOf(titleEl);
-      gsap.to(titleEl, {
-        autoAlpha: 0,
-        y: 14,
-        duration: 0.18,
-        ease: 'power2.in',
-        onComplete: function () {
-          titleEl.textContent = nextText;
-          gsap.fromTo(
-            titleEl,
-            { autoAlpha: 0, y: -14 },
-            { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }
-          );
-        },
-      });
-    }
-
-    function setActive(action, options) {
-      const immediate = Boolean(options && options.immediate);
+    function setActive(action) {
       currentAction = action;
 
-      buttons.forEach((btn) => {
+      buttons.forEach(function (btn) {
         btn.classList.toggle('is-active', btn.dataset.action === action);
       });
 
-      popups.forEach((popup) => {
+      popups.forEach(function (popup) {
         popup.classList.toggle('is-active', popup.dataset.feature === action);
       });
 
-      connectors.forEach((line) => {
-        line.classList.toggle('is-active', line.dataset.connector === action);
+      connectors.forEach(function (connector) {
+        connector.classList.toggle('is-active', connector.dataset.connector === action);
       });
 
-      const actionLabels = {
-        lock: 'Lock Vehicle • Full Security',
-        unlock: 'Unlock Vehicle • Guest Access',
-        kill: 'Kill Engine • Theft Prevention',
-        enable: 'Enable Engine • Trip Ready',
-        honk: 'Horn Alert • Quick Locate',
-      };
-
-      animateTitleChange(actionLabels[action] || 'One Device. Full Vehicle Control.', immediate);
-
-      layoutConnectors();
+      setTitleText(ACTION_LABELS[action] || ACTION_LABELS.unlock);
+      updateConnectors();
     }
 
-    let mobilePopupObserver = null;
-    function setupMobilePopupObserver() {
-      if (mobilePopupObserver) {
-        mobilePopupObserver.disconnect();
-        mobilePopupObserver = null;
+    function prepareConnectorDraw(connector) {
+      const length = connector.getTotalLength();
+      const action = connector.dataset.connector;
+
+      if (action) {
+        connectorLengthByAction.set(action, length);
+        if (hasPlayedReveal && isSectionVisible) {
+          setConnectorVisible(action);
+        } else {
+          setConnectorHidden(action);
+        }
+      }
+    }
+
+    function updateConnectors() {
+      const svgEl = document.getElementById('connectors-svg');
+      if (!svgEl) return;
+
+      const svgRect = svgEl.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      const pairs = [
+        { from: 'lock', to: 'lock', side: 'left' },
+        { from: 'unlock', to: 'unlock', side: 'left' },
+        { from: 'kill-engine', to: 'kill-engine', side: 'right' },
+        { from: 'enable-engine', to: 'enable-engine', side: 'right' },
+        { from: 'horn', to: 'horn', side: 'right' },
+      ];
+
+      svgEl.setAttribute('viewBox', '0 0 ' + stageRect.width + ' ' + stageRect.height);
+
+      pairs.forEach(function (pair) {
+        const card = document.querySelector('[data-arrow-from="' + pair.from + '"]');
+        const btn = document.querySelector('[data-arrow-target="' + pair.to + '"]');
+        const path = document.querySelector('[data-arrow-path="' + pair.from + '"]');
+
+        if (!card || !btn || !path) {
+          console.warn('Missing element for connector:', pair.from);
+          return;
+        }
+
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+
+        console.log(
+          pair.to + ' button center:',
+          btnRect.left + (btnRect.width / 2),
+          btnRect.top + (btnRect.height / 2),
+          '| btn size:',
+          btnRect.width,
+          btnRect.height
+        );
+
+        let startX;
+        let startY;
+
+        if (pair.side === 'left') {
+          startX = cardRect.right - svgRect.left;
+          startY = cardRect.top + (cardRect.height / 2) - svgRect.top;
+        } else {
+          startX = cardRect.left - svgRect.left;
+          startY = cardRect.top + (cardRect.height / 2) - svgRect.top;
+        }
+
+        const endX = btnRect.left + (btnRect.width / 2) - svgRect.left;
+        const endY = btnRect.top + (btnRect.height / 2) - svgRect.top;
+        const pullback = 15;
+        let pathEndX = endX;
+        const pathEndY = endY;
+        let cx1;
+        let cy1;
+        let cx2;
+        let cy2;
+
+        if (pair.side === 'left') {
+          pathEndX = endX - pullback;
+        } else {
+          pathEndX = endX + pullback;
+        }
+
+        if (pair.side === 'left') {
+          cx1 = startX + ((pathEndX - startX) * 0.5);
+          cy1 = startY;
+          cx2 = pathEndX - 80;
+          cy2 = pathEndY;
+        } else {
+          cx1 = startX - ((startX - pathEndX) * 0.5);
+          cy1 = startY;
+          cx2 = pathEndX + 80;
+          cy2 = pathEndY;
+        }
+
+        path.setAttribute(
+          'd',
+          'M ' + startX + ',' + startY + ' C ' + cx1 + ',' + cy1 + ' ' + cx2 + ',' + cy2 + ' ' + pathEndX + ',' + pathEndY
+        );
+
+        prepareConnectorDraw(path);
+      });
+    }
+
+    function measureTransfer() {
+      const heroRect = cloneRectInHost(heroHost, false);
+
+      transferState.startRect = heroRect;
+      transferState.startWidth = heroRect.width;
+      transferState.startHeight = heroRect.height;
+      transferState.startPageLeft = heroRect.left + window.scrollX;
+      transferState.startPageTop = heroRect.top + window.scrollY;
+      transferState.heroTop = getPageTop(heroSection);
+      transferState.sectionTop = getPageTop(sectionShell);
+      transferState.travelStart = transferState.heroTop;
+      transferState.travelEnd = Math.max(transferState.sectionTop, transferState.heroTop + 1);
+
+      sectionShell.style.setProperty('--qore-mockup-width', heroRect.width + 'px');
+      syncPlaceholderMetrics();
+      setDockLayout();
+
+      const dockRect = cloneRectInHost(dock, true);
+      transferState.endRect = dockRect;
+      transferState.endPageLeft = dockRect.left + window.scrollX;
+      transferState.endPageTop = dockRect.top + window.scrollY;
+      transferState.endScale = dockRect.width > 0 ? (dockRect.width / heroRect.width) : 1;
+    }
+
+    function getTransferProgress() {
+      const travelDistance = Math.max(transferState.sectionTop - transferState.heroTop, 1);
+      return clamp((window.scrollY - transferState.heroTop) / travelDistance, 0, 1);
+    }
+
+    function mountHeroState() {
+      if (transferState.mode === 'hero') return;
+      resetSectionRevealState();
+      clearTravelStyles();
+      if (sharedMobile.parentElement !== heroHost) {
+        heroHost.appendChild(sharedMobile);
+      }
+      sharedMobile.classList.add('is-in-hero');
+      sharedMobile.classList.remove('is-in-qore');
+      setPlaceholderActive(false);
+      transferState.mode = 'hero';
+    }
+
+    function mountTravelState(progress) {
+      if (!transferState.endRect) return;
+
+      if (sharedMobile.parentElement !== document.body) {
+        document.body.appendChild(sharedMobile);
       }
 
-      if (!isMobileStage() || !('IntersectionObserver' in window)) return;
+      const pageX = lerp(transferState.startPageLeft, transferState.endPageLeft, progress);
+      const pageY = lerp(transferState.startPageTop, transferState.endPageTop, progress);
+      const x = pageX - window.scrollX;
+      const y = pageY - window.scrollY;
+      const scale = lerp(1, transferState.endScale, progress);
 
-      mobilePopupObserver = new IntersectionObserver(
-        (entries) => {
-          const visibleEntries = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      sharedMobile.classList.add('is-scroll-traveling');
+      sharedMobile.classList.add('is-in-qore');
+      sharedMobile.classList.remove('is-in-hero');
+      sharedMobile.style.position = 'fixed';
+      sharedMobile.style.left = '0';
+      sharedMobile.style.top = '0';
+      sharedMobile.style.width = transferState.startWidth + 'px';
+      sharedMobile.style.margin = '0';
+      sharedMobile.style.zIndex = '1200';
+      sharedMobile.style.pointerEvents = 'none';
+      sharedMobile.style.transformOrigin = 'top left';
+      sharedMobile.style.willChange = 'transform';
+      sharedMobile.style.transform = 'translate3d(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px, 0) scale(' + scale.toFixed(4) + ')';
 
-          if (!visibleEntries.length) return;
-          const feature = visibleEntries[0].target.dataset.feature;
-          if (feature) {
-            stopAutoCycle();
-            setActive(feature, { immediate: true });
-          }
-        },
-        {
-          threshold: [0.45, 0.7],
-          rootMargin: '-18% 0px -28% 0px',
-        }
-      );
-
-      popups.forEach((popup) => mobilePopupObserver.observe(popup));
+      setPlaceholderActive(true);
+      resetSectionRevealState();
+      transferState.mode = 'travel';
     }
 
-    buttons.forEach((btn) => {
+    function runRevealSequence() {
+      if (hasPlayedReveal) return;
+
+      hasPlayedReveal = true;
+      clearRevealTimers();
+
+      revealTimers.push(window.setTimeout(function () {
+        kickerEl.classList.add('is-revealed');
+      }, 0));
+
+      revealTimers.push(window.setTimeout(function () {
+        titleEl.classList.add('is-revealed');
+        revealWords(titleEl);
+      }, 150));
+
+      revealTimers.push(window.setTimeout(function () {
+        copyEl.classList.add('is-revealed');
+      }, 300));
+
+      revealTimers.push(window.setTimeout(function () {
+        ACTIONS.forEach(function (action) {
+          const popup = popupByAction.get(action);
+          const delay = CONNECTOR_REVEAL_DELAYS[action] || 0;
+
+          if (!popup) return;
+
+          revealTimers.push(window.setTimeout(function () {
+            popup.classList.add('is-revealed');
+          }, delay));
+        });
+      }, 450));
+
+      revealTimers.push(window.setTimeout(function () {
+        connectorWrap.classList.add('is-revealed');
+        ACTIONS.forEach(function (action) {
+          animateConnectorIn(action, CONNECTOR_REVEAL_DELAYS[action] || 0);
+        });
+      }, 450));
+
+      revealTimers.push(window.setTimeout(function () {
+        updateConnectors();
+      }, 1450));
+    }
+
+    function mountDockState() {
+      if (transferState.mode === 'dock') {
+        if (isSectionVisible && !hasPlayedReveal) {
+          updateConnectors();
+          runRevealSequence();
+        }
+        return;
+      }
+      if (sharedMobile.parentElement !== dock) {
+        dock.appendChild(sharedMobile);
+      }
+
+      clearTravelStyles();
+      sharedMobile.classList.add('is-in-qore');
+      sharedMobile.classList.remove('is-in-hero');
+      sharedMobile.style.width = transferState.startWidth + 'px';
+      setPlaceholderActive(false);
+      transferState.mode = 'dock';
+      updateConnectors();
+      if (isSectionVisible || prefersReducedMotion) {
+        runRevealSequence();
+      }
+    }
+
+    function updateTransfer() {
+      transferState.rafPending = false;
+
+      if (prefersReducedMotion) {
+        mountDockState();
+        return;
+      }
+
+      const progress = getTransferProgress();
+
+      if (progress <= 0) {
+        mountHeroState();
+        return;
+      }
+
+      if (progress >= 1) {
+        mountDockState();
+        return;
+      }
+
+      mountTravelState(progress);
+      updateConnectors();
+    }
+
+    function scheduleTransfer() {
+      if (transferState.rafPending) return;
+      transferState.rafPending = true;
+      window.requestAnimationFrame(updateTransfer);
+    }
+
+    buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        stopAutoCycle();
         setActive(btn.dataset.action);
       });
     });
 
-    let autoCycleTimer = null;
-    let activeIndex = 0;
-    let scrollAnimationComplete = false;
-    const REVEAL_PROGRESS_THRESHOLD = 0.58;
-    let cardsAndLinesVisible = false;
+    setTitleText(ACTION_LABELS[currentAction]);
+    resetSectionRevealState();
+    setActive(currentAction);
 
-    function setCardsAndLinesVisible(visible) {
-      if (typeof window.gsap === 'undefined') {
-        popups.forEach((popup) => {
-          popup.style.opacity = visible ? '1' : '0';
-          popup.style.visibility = visible ? 'visible' : 'hidden';
-        });
-        connectors.forEach((connector) => {
-          connector.dataset.revealed = visible ? 'true' : 'false';
-          connector.style.opacity = visible ? '1' : '0';
-          connector.style.visibility = visible ? 'visible' : 'hidden';
-        });
-        layoutConnectors();
-        return;
-      }
+    const onResize = debounce(function () {
+      measureTransfer();
 
-      const gsap = window.gsap;
-      if (visible) {
-        gsap.to(popups, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, stagger: 0 });
-        connectors.forEach((connector) => {
-          connector.dataset.revealed = 'true';
-        });
-        gsap.to(connectors, {
-          autoAlpha: 1,
-          duration: 0.22,
-          onUpdate: layoutConnectors,
-          onComplete: layoutConnectors,
-        });
+      if (transferState.mode === 'dock' || prefersReducedMotion) {
+        mountDockState();
       } else {
-        gsap.set(popups, { autoAlpha: 0, y: 20, scale: 0.92 });
-        connectors.forEach((connector) => {
-          connector.dataset.revealed = 'false';
-        });
-        gsap.set(connectors, { autoAlpha: 0 });
-        layoutConnectors();
-      }
-    }
-
-    function syncCardsAndLinesVisibility(visible) {
-      if (cardsAndLinesVisible === visible) return;
-      cardsAndLinesVisible = visible;
-      setCardsAndLinesVisible(visible);
-
-      if (visible) {
-        setActive(ACTIONS[activeIndex], { immediate: true });
-      } else {
-        stopAutoCycle();
-      }
-    }
-
-    function startAutoCycle() {
-      if (isMobileStage()) return;
-      if (autoCycleTimer || !scrollAnimationComplete) return;
-      autoCycleTimer = window.setInterval(function () {
-        activeIndex = (activeIndex + 1) % ACTIONS.length;
-        setActive(ACTIONS[activeIndex]);
-      }, 2200);
-    }
-
-    function stopAutoCycle() {
-      if (!autoCycleTimer) return;
-      window.clearInterval(autoCycleTimer);
-      autoCycleTimer = null;
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (scrollAnimationComplete) startAutoCycle();
-            } else {
-              stopAutoCycle();
-            }
-          });
-        },
-        { threshold: 0.35 }
-      );
-
-      observer.observe(section);
-    }
-
-    setActive('lock', { immediate: true });
-
-    const hasGSAP = typeof window.gsap !== 'undefined';
-    const hasScrollTrigger = typeof window.ScrollTrigger !== 'undefined';
-
-    if (!hasGSAP || !hasScrollTrigger) {
-      syncCardsAndLinesVisibility(false);
-
-      if ('IntersectionObserver' in window) {
-        const fallbackObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setMockupHost(dock, true);
-                syncCardsAndLinesVisibility(true);
-              } else {
-                setMockupHost(heroHost, false);
-                syncCardsAndLinesVisibility(false);
-              }
-            });
-          },
-          { threshold: 0.55 }
-        );
-
-        fallbackObserver.observe(section);
+        updateTransfer();
       }
 
-      window.addEventListener('resize', layoutConnectors);
-      setMockupHost(heroHost, false);
-      return;
+      updateConnectors();
+    }, 150);
+
+    window.addEventListener('scroll', scheduleTransfer, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        measureTransfer();
+        updateConnectors();
+      }, 100);
+    });
+
+    const resizeObserver = new ResizeObserver(function () {
+      onResize();
+    });
+    resizeObserver.observe(heroSection);
+    resizeObserver.observe(sectionShell);
+    resizeObserver.observe(stage);
+    popups.forEach(function (popup) {
+      resizeObserver.observe(popup);
+    });
+
+    measureTransfer();
+
+    if (prefersReducedMotion) {
+      mountDockState();
+    } else {
+      updateTransfer();
     }
 
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
+    updateConnectors();
 
-    initLocomotiveBridge(section, ScrollTrigger);
+    const sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target !== sectionShell) return;
 
-    setMockupHost(heroHost, false);
+        isSectionVisible = entry.isIntersecting;
 
-    if (kickerEl) gsap.set(kickerEl, { autoAlpha: 0, y: -18 });
-    if (titleEl) gsap.set(titleEl, { autoAlpha: 0, y: -24 });
-    if (copyEl) gsap.set(copyEl, { autoAlpha: 0, y: -18 });
-    gsap.set(dock, { autoAlpha: 0, y: 120, scale: 0.88 });
-    syncCardsAndLinesVisibility(false);
-
-    let hasMockupTransferred = false;
-
-    const revealTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 85%',
-        end: 'bottom 20%',
-        scrub: true,
-        onEnter: function () {
-          if (!hasMockupTransferred) {
-            transferMockup(dock, true, gsap);
-            hasMockupTransferred = true;
-          }
-        },
-        onLeaveBack: function () {
-          if (hasMockupTransferred) {
-            transferMockup(heroHost, false, gsap);
-            hasMockupTransferred = false;
-            scrollAnimationComplete = false;
-            syncCardsAndLinesVisibility(false);
-            stopAutoCycle();
-          }
-        },
-        onUpdate: function (self) {
-          const shouldReveal = hasMockupTransferred && self.progress >= REVEAL_PROGRESS_THRESHOLD;
-
-          if (shouldReveal) {
-            if (!scrollAnimationComplete) {
-              scrollAnimationComplete = true;
-            }
-            syncCardsAndLinesVisibility(true);
-
-            if (section.getBoundingClientRect().top < window.innerHeight * 0.5) {
-              startAutoCycle();
-            }
-          } else {
-            if (scrollAnimationComplete) {
-              scrollAnimationComplete = false;
-            }
-            syncCardsAndLinesVisibility(false);
-          }
-        },
-      },
-      defaults: { ease: 'power2.out' },
-      onComplete: function () {
-        scrollAnimationComplete = true;
-        syncCardsAndLinesVisibility(true);
-        if (section.getBoundingClientRect().top < window.innerHeight * 0.5) {
-          startAutoCycle();
+        if (!entry.isIntersecting) {
+          resetSectionRevealState({ animateHide: true });
+          return;
         }
-      },
-    });
 
-    // Mockup entrance and downward movement
-    revealTimeline.to(dock, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5 }, 0);
-    if (!isMobileStage()) {
-      revealTimeline.to(dock, { y: 60, duration: 0.8 }, 0.5);
-    }
-
-    // Header text reveals as the mockup settles into the Qore stage
-    if (kickerEl) {
-      revealTimeline.to(kickerEl, { autoAlpha: 1, y: 0, duration: 0.35 }, 0.5);
-    }
-    if (titleEl) {
-      revealTimeline.to(titleEl, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.6);
-    }
-    if (copyEl) {
-      revealTimeline.to(copyEl, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.72);
-    }
-
-    gsap.to('.lp-qore-glow', {
-      scale: 1.12,
-      opacity: 0.88,
-      duration: 2.2,
-      yoyo: true,
-      repeat: -1,
-      ease: 'sine.inOut',
-    });
-
-    const resizeObserver = new ResizeObserver(() => {
-      window.requestAnimationFrame(layoutConnectors);
-    });
-    resizeObserver.observe(section);
-    popups.forEach((popup) => resizeObserver.observe(popup));
-    buttons.forEach((btn) => resizeObserver.observe(btn));
-
-    window.addEventListener('resize', layoutConnectors);
-    window.addEventListener('resize', setupMobilePopupObserver);
-    ScrollTrigger.addEventListener('refresh', layoutConnectors);
-    setupMobilePopupObserver();
-
-    window.requestAnimationFrame(() => {
-      setTimeout(layoutConnectors, 100);
-    });
-  }
-
-  function initLocomotiveBridge(section, ScrollTrigger) {
-    if (typeof window.LocomotiveScroll === 'undefined') return;
-
-    const scrollContainer = document.querySelector('[data-scroll-container]');
-    if (!scrollContainer) return;
-
-    try {
-      const loco = new window.LocomotiveScroll({
-        el: scrollContainer,
-        smooth: true,
-        multiplier: 0.9,
-        smartphone: { smooth: false },
-        tablet: { smooth: false },
+        if (transferState.mode === 'dock') {
+          updateConnectors();
+          runRevealSequence();
+        }
       });
+    }, {
+      threshold: 0
+    });
 
-      loco.on('scroll', ScrollTrigger.update);
-
-      ScrollTrigger.scrollerProxy(scrollContainer, {
-        scrollTop(value) {
-          if (arguments.length) {
-            loco.scrollTo(value, { duration: 0, disableLerp: true });
-          }
-          return loco.scroll.instance.scroll.y;
-        },
-        getBoundingClientRect() {
-          return {
-            top: 0,
-            left: 0,
-            width: window.innerWidth,
-            height: window.innerHeight,
-          };
-        },
-        pinType: scrollContainer.style.transform ? 'transform' : 'fixed',
-      });
-
-      ScrollTrigger.addEventListener('refresh', function () {
-        loco.update();
-      });
-
-      ScrollTrigger.defaults({ scroller: scrollContainer });
-      ScrollTrigger.refresh();
-
-      section.dataset.qoreLoco = 'enabled';
-    } catch (err) {
-      section.dataset.qoreLoco = 'fallback';
-    }
+    sectionObserver.observe(sectionShell);
   }
 
   document.addEventListener('DOMContentLoaded', initQoreStage);

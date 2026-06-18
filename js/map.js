@@ -373,6 +373,111 @@
     zIndexOffset: 800
   }).addTo(map);
 
+  function cancelMarkerAnimation(marker) {
+    if (!marker || !marker.__chunkAnimation) return;
+
+    const animation = marker.__chunkAnimation;
+
+    if (animation.frameId) {
+      window.cancelAnimationFrame(animation.frameId);
+    }
+
+    if (animation.pauseTimeoutId) {
+      window.clearTimeout(animation.pauseTimeoutId);
+    }
+
+    marker.__chunkAnimation = null;
+  }
+
+  function animateMarkerInSteps(marker, fromLat, fromLng, toLat, toLng, options) {
+    if (!marker) return;
+
+    const settings = options || {};
+    const totalSteps = Math.max(1, Number(settings.steps) || 15);
+    const stepDuration = Math.max(16, Number(settings.stepDuration) || 90);
+    const pauseBetweenSteps = Math.max(0, Number(settings.pauseBetweenSteps) || 0);
+    const startLat = Number(fromLat);
+    const startLng = Number(fromLng);
+    const finalLat = Number(toLat);
+    const finalLng = Number(toLng);
+
+    if (![startLat, startLng, finalLat, finalLng].every(Number.isFinite)) return;
+
+    cancelMarkerAnimation(marker);
+
+    if (startLat === finalLat && startLng === finalLng) {
+      marker.setLatLng([finalLat, finalLng]);
+      if (typeof settings.onComplete === 'function') {
+        settings.onComplete([finalLat, finalLng]);
+      }
+      return;
+    }
+
+    const animation = {
+      token: Symbol('marker-animation'),
+      frameId: 0,
+      pauseTimeoutId: 0,
+      stepIndex: 0
+    };
+
+    marker.__chunkAnimation = animation;
+
+    const latStep = (finalLat - startLat) / totalSteps;
+    const lngStep = (finalLng - startLng) / totalSteps;
+
+    const moveNextStep = () => {
+      if (!marker.__chunkAnimation || marker.__chunkAnimation.token !== animation.token) return;
+
+      animation.stepIndex += 1;
+
+      const isFinalStep = animation.stepIndex >= totalSteps;
+      const nextLat = isFinalStep ? finalLat : startLat + (latStep * animation.stepIndex);
+      const nextLng = isFinalStep ? finalLng : startLng + (lngStep * animation.stepIndex);
+      const stepStart = performance.now();
+      const currentPosition = marker.getLatLng();
+      const stepFromLat = currentPosition.lat;
+      const stepFromLng = currentPosition.lng;
+
+      const renderStep = (now) => {
+        if (!marker.__chunkAnimation || marker.__chunkAnimation.token !== animation.token) return;
+
+        const progress = Math.min((now - stepStart) / stepDuration, 1);
+        const lat = stepFromLat + ((nextLat - stepFromLat) * progress);
+        const lng = stepFromLng + ((nextLng - stepFromLng) * progress);
+
+        marker.setLatLng([lat, lng]);
+
+        if (typeof settings.onStep === 'function') {
+          settings.onStep([lat, lng], progress, animation.stepIndex, totalSteps);
+        }
+
+        if (progress < 1) {
+          animation.frameId = window.requestAnimationFrame(renderStep);
+          return;
+        }
+
+        marker.setLatLng([nextLat, nextLng]);
+
+        if (isFinalStep) {
+          marker.__chunkAnimation = null;
+          if (typeof settings.onComplete === 'function') {
+            settings.onComplete([finalLat, finalLng]);
+          }
+          return;
+        }
+
+        animation.pauseTimeoutId = window.setTimeout(moveNextStep, pauseBetweenSteps);
+      };
+
+      animation.frameId = window.requestAnimationFrame(renderStep);
+    };
+
+    moveNextStep();
+  }
+
+  window.cancelLeafletMarkerAnimation = cancelMarkerAnimation;
+  window.animateLeafletMarkerInSteps = animateMarkerInSteps;
+
   const startCard = createFloatingCard(
     'track-map__floating-card--start',
     `

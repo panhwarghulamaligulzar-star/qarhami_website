@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrackPro GPS",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Advanced GPS fleet tracking and asset management software for businesses.",
+  "url": "https://www.trackprogps.com",
+  "offers": {
+    "@type": "Offer",
+    "price": "29",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "1240"
+  }
+}
