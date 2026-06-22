@@ -709,9 +709,21 @@
 
   function showCard(card, latlng, yOffset) {
     const point = map.latLngToContainerPoint(latlng);
-    card.style.left = `${point.x}px`;
-    card.style.top = `${point.y + yOffset}px`;
     card.classList.add('is-visible');
+    const cardWidth = card.offsetWidth || 180;
+    const cardHeight = card.offsetHeight || 96;
+    const horizontalPadding = window.innerWidth <= 640 ? 14 : 20;
+    const topPadding = window.innerWidth <= 640 ? 74 : 28;
+    const bottomPadding = window.innerWidth <= 640 ? 28 : 20;
+    const minX = horizontalPadding + (cardWidth / 2);
+    const maxX = mapContainer.clientWidth - horizontalPadding - (cardWidth / 2);
+    const minY = topPadding + cardHeight;
+    const maxY = mapContainer.clientHeight - bottomPadding;
+    const clampedX = clamp(point.x, minX, Math.max(minX, maxX));
+    const clampedY = clamp(point.y + yOffset, minY, Math.max(minY, maxY));
+
+    card.style.left = `${clampedX}px`;
+    card.style.top = `${clampedY}px`;
   }
 
   function hideCard(card) {

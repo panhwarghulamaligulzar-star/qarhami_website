@@ -19,6 +19,7 @@
     enable: 240,
     honk: 360,
   };
+  const MOBILE_QORE_BREAKPOINT = 768;
 
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
@@ -26,6 +27,10 @@
 
   function lerp(start, end, progress) {
     return start + ((end - start) * progress);
+  }
+
+  function smoothstep(progress) {
+    return progress * progress * (3 - (2 * progress));
   }
 
   function debounce(fn, delay) {
@@ -42,6 +47,10 @@
 
   function getPageTop(element) {
     return element.getBoundingClientRect().top + window.scrollY;
+  }
+
+  function isCompactQoreViewport() {
+    return window.innerWidth <= MOBILE_QORE_BREAKPOINT;
   }
 
   function splitWords(element, modifierClass) {
@@ -205,6 +214,20 @@
     }
 
     function setDockLayout() {
+      if (isCompactQoreViewport()) {
+        dock.style.removeProperty('position');
+        dock.style.removeProperty('left');
+        dock.style.removeProperty('top');
+        dock.style.removeProperty('transform');
+        dock.style.removeProperty('width');
+        dock.style.removeProperty('height');
+        dock.style.removeProperty('max-width');
+        dock.style.removeProperty('margin');
+        dock.style.pointerEvents = 'auto';
+        dock.style.setProperty('--qore-mockup-width', transferState.startWidth + 'px');
+        return;
+      }
+
       dock.style.position = 'absolute';
       dock.style.left = '50%';
       dock.style.top = '50%';
@@ -427,15 +450,6 @@
         const cardRect = card.getBoundingClientRect();
         const btnRect = btn.getBoundingClientRect();
 
-        console.log(
-          pair.to + ' button center:',
-          btnRect.left + (btnRect.width / 2),
-          btnRect.top + (btnRect.height / 2),
-          '| btn size:',
-          btnRect.width,
-          btnRect.height
-        );
-
         let startX;
         let startY;
 
@@ -494,8 +508,13 @@
       transferState.startPageTop = heroRect.top + window.scrollY;
       transferState.heroTop = getPageTop(heroSection);
       transferState.sectionTop = getPageTop(sectionShell);
-      transferState.travelStart = transferState.heroTop;
-      transferState.travelEnd = Math.max(transferState.sectionTop, transferState.heroTop + 1);
+      if (isCompactQoreViewport()) {
+        transferState.travelStart = transferState.heroTop + (heroSection.offsetHeight * 0.22);
+        transferState.travelEnd = transferState.sectionTop + Math.min(window.innerHeight * 0.18, 120);
+      } else {
+        transferState.travelStart = transferState.heroTop;
+        transferState.travelEnd = Math.max(transferState.sectionTop, transferState.heroTop + 1);
+      }
 
       sectionShell.style.setProperty('--qore-mockup-width', heroRect.width + 'px');
       syncPlaceholderMetrics();
@@ -509,8 +528,8 @@
     }
 
     function getTransferProgress() {
-      const travelDistance = Math.max(transferState.sectionTop - transferState.heroTop, 1);
-      return clamp((window.scrollY - transferState.heroTop) / travelDistance, 0, 1);
+      const travelDistance = Math.max(transferState.travelEnd - transferState.travelStart, 1);
+      return clamp((window.scrollY - transferState.travelStart) / travelDistance, 0, 1);
     }
 
     function mountHeroState() {
@@ -533,11 +552,15 @@
         document.body.appendChild(sharedMobile);
       }
 
-      const pageX = lerp(transferState.startPageLeft, transferState.endPageLeft, progress);
-      const pageY = lerp(transferState.startPageTop, transferState.endPageTop, progress);
+      const easedProgress = isCompactQoreViewport() ? smoothstep(progress) : progress;
+      const pageX = lerp(transferState.startPageLeft, transferState.endPageLeft, easedProgress);
+      const pageY = lerp(transferState.startPageTop, transferState.endPageTop, easedProgress);
       const x = pageX - window.scrollX;
       const y = pageY - window.scrollY;
-      const scale = lerp(1, transferState.endScale, progress);
+      const endScale = isCompactQoreViewport()
+        ? Math.max(transferState.endScale, 0.92)
+        : transferState.endScale;
+      const scale = lerp(1, endScale, easedProgress);
 
       sharedMobile.classList.add('is-scroll-traveling');
       sharedMobile.classList.add('is-in-qore');
@@ -617,7 +640,11 @@
       clearTravelStyles();
       sharedMobile.classList.add('is-in-qore');
       sharedMobile.classList.remove('is-in-hero');
-      sharedMobile.style.width = transferState.startWidth + 'px';
+      if (isCompactQoreViewport()) {
+        sharedMobile.style.removeProperty('width');
+      } else {
+        sharedMobile.style.width = transferState.startWidth + 'px';
+      }
       setPlaceholderActive(false);
       transferState.mode = 'dock';
       updateConnectors();

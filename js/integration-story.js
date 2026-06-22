@@ -130,6 +130,10 @@
     });
   }
 
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
   function initDesktopAnimation(section) {
     const panel = section.querySelector('.lp-int-panel');
     const phoneWrap = section.querySelector('[data-int-phone-wrap]');
@@ -252,11 +256,53 @@
     });
   }
 
+  function initMobileAnimation(section) {
+    const track = section.querySelector('.lp-int-track');
+    const cards = Array.from(section.querySelectorAll('.lp-int-card'));
+    const dots = Array.from(section.querySelectorAll('.lp-int-dot'));
+    const shots = Array.from(section.querySelectorAll('.lp-int-shot'));
+
+    if (!track || !cards.length) {
+      return;
+    }
+
+    section.classList.add('is-mobile-story');
+    setStepState(cards, dots, shots, 0);
+
+    function updateTrackHeight() {
+      const minHeight = Math.max(window.innerHeight * (STEPS.length * 0.72), 3200);
+      track.style.minHeight = Math.round(minHeight) + 'px';
+    }
+
+    function updateActiveStep() {
+      const rect = track.getBoundingClientRect();
+      const scrollSpan = Math.max(track.offsetHeight - window.innerHeight, 1);
+      const traveled = clamp(-rect.top, 0, scrollSpan);
+      const progress = clamp(traveled / scrollSpan, 0, 0.9999);
+      const activeIndex = Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length));
+      setStepState(cards, dots, shots, activeIndex);
+    }
+
+    updateTrackHeight();
+    updateActiveStep();
+
+    window.addEventListener('scroll', updateActiveStep, { passive: true });
+    window.addEventListener('resize', function () {
+      updateTrackHeight();
+      updateActiveStep();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     const section = document.getElementById('integration');
     if (!section) return;
 
     renderSection(section);
+
+    if (window.innerWidth <= 768) {
+      initMobileAnimation(section);
+      return;
+    }
 
     if (window.innerWidth <= 1024 || !initDesktopAnimation(section)) {
       initFallback(section);

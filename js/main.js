@@ -835,9 +835,13 @@ function initHeroMarkerAnimations() {
     const ignitionOnIcon = 'assets/icons/iginaction.png';
     const ignitionOffIcon = 'assets/icons/ignationOff.png';
     const ignitionCardIcon = document.getElementById('tabletCardIgnition');
+    const ignitionToast = document.getElementById('tabletIgnitionToast');
+    const ignitionToastText = ignitionToast ? ignitionToast.querySelector('.lp-tablet-ignition-toast__text') : null;
     const cardSpeedBadge = document.getElementById('tabletCardSpeed');
     const cardSpeedText = document.querySelector('#tabletCardSpeed .lp-tablet-card-speed-text');
     const hondaSpeedSequence = ['120 mph', '155 mph', '160 mph'];
+    const toastCycleMs = 3000;
+    const toastVisibleMs = 1600;
     const moveMs = 520;
     const pauseMs = 380;
     const stepSize = 0.25;
@@ -855,12 +859,78 @@ function initHeroMarkerAnimations() {
         el,
         pinEl: el.querySelector('.lp-tablet-marker-pin'),
         speedEl: el.querySelector('.lp-tablet-marker-speed'),
+        nameEl: el.querySelector('.lp-marker-car'),
         track: markerTracks[idx],
         routeProgress: 0,
         speedStepIndex: 0,
         moving: false
       }))
       .filter(state => state.pinEl);
+
+    let ignitionToastTimeoutId = 0;
+    let dashboardToastIntervalId = 0;
+    let dashboardToastResumeTimeoutId = 0;
+    let dashboardToastIndex = 0;
+
+    const getPrimaryVehicleName = () => {
+      const primaryMarker = markersState[0];
+      return primaryMarker && primaryMarker.nameEl
+        ? primaryMarker.nameEl.textContent.trim()
+        : 'Vehicle';
+    };
+
+    const dashboardToastMessages = () => {
+      const vehicleName = getPrimaryVehicleName();
+      return [
+        { text: `${vehicleName} door locked`, isPositive: false },
+        { text: `${vehicleName} door unlocked`, isPositive: true },
+        { text: `${vehicleName} engine killed`, isPositive: false },
+        { text: `${vehicleName} engine enabled`, isPositive: true }
+      ];
+    };
+
+    const showDashboardToast = (message, isPositive) => {
+      if (!ignitionToast || !ignitionToastText) return;
+
+      ignitionToast.classList.toggle('is-on', Boolean(isPositive));
+      ignitionToastText.textContent = message;
+      ignitionToast.classList.add('is-visible');
+
+      window.clearTimeout(ignitionToastTimeoutId);
+      ignitionToastTimeoutId = window.setTimeout(() => {
+        ignitionToast.classList.remove('is-visible');
+      }, toastVisibleMs);
+    };
+
+    const runDashboardToastCycle = () => {
+      const messages = dashboardToastMessages();
+      const currentMessage = messages[dashboardToastIndex % messages.length];
+      dashboardToastIndex = (dashboardToastIndex + 1) % messages.length;
+      showDashboardToast(currentMessage.text, currentMessage.isPositive);
+    };
+
+    const restartDashboardToastCycle = (delayMs) => {
+      window.clearTimeout(dashboardToastResumeTimeoutId);
+      window.clearInterval(dashboardToastIntervalId);
+
+      dashboardToastResumeTimeoutId = window.setTimeout(() => {
+        runDashboardToastCycle();
+        dashboardToastIntervalId = window.setInterval(runDashboardToastCycle, toastCycleMs);
+      }, delayMs);
+    };
+
+    const showIgnitionToast = (isOn, vehicleName) => {
+      const label = vehicleName || 'Vehicle';
+      showDashboardToast(
+        isOn ? `${label} ignition on` : `${label} ignition off`,
+        isOn
+      );
+      restartDashboardToastCycle(toastCycleMs);
+    };
+
+    if (ignitionToast && ignitionToastText) {
+      restartDashboardToastCycle(800);
+    };
 
     const setMarkerPosition = (state, x, y) => {
       const isMobileViewport = window.innerWidth <= 768;
@@ -881,6 +951,15 @@ function initHeroMarkerAnimations() {
 
       if (ignitionCardIcon && state === markersState[0]) {
         ignitionCardIcon.src = state.moving ? ignitionOnIcon : ignitionOffIcon;
+      }
+
+      if (state === markersState[0]) {
+        if (typeof state.lastIgnitionState === 'undefined') {
+          state.lastIgnitionState = state.moving;
+        } else if (state.lastIgnitionState !== state.moving) {
+          state.lastIgnitionState = state.moving;
+          showIgnitionToast(state.moving, state.nameEl ? state.nameEl.textContent.trim() : '');
+        }
       }
 
       if (cardSpeedBadge && state === markersState[0]) {

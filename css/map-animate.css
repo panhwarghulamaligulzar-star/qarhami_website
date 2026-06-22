@@ -571,6 +571,17 @@
     min-height: 100svh !important;
   }
 
+  .track-map-title-wrap {
+    top: 86px;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .track-map-title {
+    font-size: 24px;
+    line-height: 1.08;
+    opacity: 0.82;
+  }
+
   .track-map__car-shell {
     width: 62px;
     height: 62px;
@@ -582,9 +593,9 @@
   }
 
   .track-map__floating-card {
-    min-width: 132px;
-    max-width: 164px;
-    padding: 10px 12px;
+    min-width: 120px;
+    max-width: 146px;
+    padding: 9px 10px;
     border-radius: 16px;
   }
 
@@ -592,13 +603,13 @@
     display: block;
     left: 50%;
     top: auto;
-    bottom: 92px;
+    bottom: 76px;
     transform: translateX(-50%);
     z-index: 520;
   }
 
   .track-map__phone-shell {
-    width: min(52vw, 196px);
+    width: min(48vw, 176px);
     padding: 8px;
     border-radius: 28px;
   }
@@ -659,13 +670,13 @@
   }
 
   .track-map__card-title {
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.25;
   }
 
   .track-map__card-meta {
     margin-top: 5px;
-    font-size: 10px;
+    font-size: 9px;
     gap: 8px;
   }
 
