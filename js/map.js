@@ -524,10 +524,13 @@
     tripStarted: false,
     visibleEvents: new Set(),
     revealedRouteIcons: new Set(),
-    phoneHistory: [],
+    phoneQueue: [],
+    phoneActiveToasts: [],
     phoneSeen: new Set(),
     phoneEndTimer: 0,
-    phoneDetailsVisible: false
+    phoneDetailsVisible: false,
+    phoneToastTimer: 0,
+    phoneToastCounter: 0
   };
 
   const routeEventDefs = [
@@ -603,21 +606,6 @@
     };
   }
 
-  function renderPhoneNotifications() {
-    if (!phoneNotificationsHost) return;
-
-    const notifications = state.phoneHistory.slice(-3).reverse();
-    phoneNotificationsHost.innerHTML = notifications.map((item) => `
-      <div class="track-map__phone-toast" data-toast="${item.id}">
-        <span class="track-map__phone-toast-icon">${item.emoji}</span>
-        <div>
-          <div class="track-map__phone-toast-title">${item.title}</div>
-          <div class="track-map__phone-toast-meta">${item.meta}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
   function getPhoneNotificationItem(kind, event) {
     if (kind === 'trip-start') {
       return {
@@ -651,9 +639,8 @@
   function renderPhoneNotifications() {
     if (!phoneNotificationsHost) return;
 
-    const notifications = state.phoneHistory.slice(-3).reverse();
-    phoneNotificationsHost.innerHTML = notifications.map((item) => `
-      <div class="track-map__phone-toast" data-toast="${item.id}">
+    phoneNotificationsHost.innerHTML = state.phoneActiveToasts.map((item) => `
+      <div class="track-map__phone-toast${item.isLeaving ? ' is-leaving' : ''}" data-toast="${item.instanceId}">
         <span class="track-map__phone-toast-icon">
           ${item.iconPath ? `<img src="${item.iconPath}" alt="${item.title}">` : item.emoji}
         </span>
@@ -665,9 +652,48 @@
     `).join('');
   }
 
+  function scheduleNextPhoneToast() {
+    if (!phoneNotificationsHost) return;
+    if (state.phoneToastTimer || !state.phoneQueue.length || state.phoneActiveToasts.length >= 2) return;
+
+    const nextToast = state.phoneQueue.shift();
+    if (!nextToast) return;
+
+    phoneNotificationsHost.classList.remove('is-hidden');
+    state.phoneActiveToasts.push({
+      ...nextToast,
+      instanceId: `phone-toast-${state.phoneToastCounter += 1}`,
+      isLeaving: false
+    });
+    renderPhoneNotifications();
+
+    state.phoneToastTimer = window.setTimeout(() => {
+      state.phoneToastTimer = 0;
+
+      const activeToast = state.phoneActiveToasts[0];
+      if (!activeToast) {
+        scheduleNextPhoneToast();
+        return;
+      }
+
+      activeToast.isLeaving = true;
+      renderPhoneNotifications();
+
+      window.setTimeout(() => {
+        state.phoneActiveToasts = state.phoneActiveToasts.filter((item) => item.instanceId !== activeToast.instanceId);
+        renderPhoneNotifications();
+        scheduleNextPhoneToast();
+      }, 260);
+    }, 3000);
+  }
+
   function clearPhoneNotifications() {
     if (!phoneNotificationsHost) return;
     window.clearTimeout(state.phoneEndTimer);
+    window.clearTimeout(state.phoneToastTimer);
+    state.phoneToastTimer = 0;
+    state.phoneQueue = [];
+    state.phoneActiveToasts = [];
     phoneNotificationsHost.classList.add('is-hidden');
     phoneNotificationsHost.innerHTML = '';
   }
@@ -677,8 +703,8 @@
     if (state.phoneSeen.has(id)) return;
 
     state.phoneSeen.add(id);
-    state.phoneHistory.push(getPhoneNotificationItem(kind, event));
-    renderPhoneNotifications();
+    state.phoneQueue.push(getPhoneNotificationItem(kind, event));
+    scheduleNextPhoneToast();
   }
 
   function syncPhoneMockup(progress) {
@@ -702,7 +728,7 @@
       if (phoneNotificationsHost) {
         phoneNotificationsHost.classList.remove('is-hidden');
       }
-      renderPhoneNotifications();
+      scheduleNextPhoneToast();
       setPhoneScreen('trips');
     }
   }

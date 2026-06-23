@@ -835,13 +835,13 @@ function initHeroMarkerAnimations() {
     const ignitionOnIcon = 'assets/icons/iginaction.png';
     const ignitionOffIcon = 'assets/icons/ignationOff.png';
     const ignitionCardIcon = document.getElementById('tabletCardIgnition');
-    const ignitionToast = document.getElementById('tabletIgnitionToast');
-    const ignitionToastText = ignitionToast ? ignitionToast.querySelector('.lp-tablet-ignition-toast__text') : null;
+    const ignitionToastHost = document.getElementById('tabletIgnitionToast');
     const cardSpeedBadge = document.getElementById('tabletCardSpeed');
     const cardSpeedText = document.querySelector('#tabletCardSpeed .lp-tablet-card-speed-text');
     const hondaSpeedSequence = ['120 mph', '155 mph', '160 mph'];
-    const toastCycleMs = 3000;
-    const toastVisibleMs = 1600;
+    const toastCycleMs = 1600;
+    const toastVisibleMs = 3600;
+    const toastExitMs = 260;
     const moveMs = 520;
     const pauseMs = 380;
     const stepSize = 0.25;
@@ -867,10 +867,10 @@ function initHeroMarkerAnimations() {
       }))
       .filter(state => state.pinEl);
 
-    let ignitionToastTimeoutId = 0;
     let dashboardToastIntervalId = 0;
     let dashboardToastResumeTimeoutId = 0;
     let dashboardToastIndex = 0;
+    let dashboardToastInstanceId = 0;
 
     const getPrimaryVehicleName = () => {
       const primaryMarker = markersState[0];
@@ -890,15 +890,35 @@ function initHeroMarkerAnimations() {
     };
 
     const showDashboardToast = (message, isPositive) => {
-      if (!ignitionToast || !ignitionToastText) return;
+      if (!ignitionToastHost) return;
 
-      ignitionToast.classList.toggle('is-on', Boolean(isPositive));
-      ignitionToastText.textContent = message;
-      ignitionToast.classList.add('is-visible');
+      const toast = document.createElement('div');
+      toast.className = `lp-tablet-ignition-toast${isPositive ? ' is-on' : ''}`;
+      toast.dataset.toastId = `dashboard-toast-${dashboardToastInstanceId += 1}`;
+      toast.innerHTML = `
+        <span class="lp-tablet-ignition-toast__dot" aria-hidden="true"></span>
+        <span class="lp-tablet-ignition-toast__text"></span>
+      `;
 
-      window.clearTimeout(ignitionToastTimeoutId);
-      ignitionToastTimeoutId = window.setTimeout(() => {
-        ignitionToast.classList.remove('is-visible');
+      const toastText = toast.querySelector('.lp-tablet-ignition-toast__text');
+      if (toastText) {
+        toastText.textContent = message;
+      }
+
+      ignitionToastHost.appendChild(toast);
+
+      window.requestAnimationFrame(() => {
+        toast.classList.add('is-visible');
+      });
+
+      window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+
+        window.setTimeout(() => {
+          if (toast.parentNode === ignitionToastHost) {
+            ignitionToastHost.removeChild(toast);
+          }
+        }, toastExitMs);
       }, toastVisibleMs);
     };
 
@@ -928,7 +948,7 @@ function initHeroMarkerAnimations() {
       restartDashboardToastCycle(toastCycleMs);
     };
 
-    if (ignitionToast && ignitionToastText) {
+    if (ignitionToastHost) {
       restartDashboardToastCycle(800);
     };
 

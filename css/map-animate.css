@@ -154,9 +154,10 @@
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   opacity: 1;
   transition: opacity 220ms ease;
+  pointer-events: none;
 }
 
 .track-map__phone-notifications.is-hidden {
@@ -177,14 +178,12 @@
   opacity: 0;
   transform: translateY(-12px) scale(0.96);
   animation: trackPhoneToastIn 280ms ease forwards;
+  transition: opacity 240ms ease, transform 240ms ease;
 }
 
-.track-map__phone-toast:nth-child(2) {
-  opacity: 0.92;
-}
-
-.track-map__phone-toast:nth-child(3) {
-  opacity: 0.84;
+.track-map__phone-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
 }
 
 .track-map__phone-toast-icon {
